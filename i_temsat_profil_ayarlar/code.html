@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NeonMarket | Profil Ayarları</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#272938",
+              "on-secondary-container": "#8ec370",
+              "tertiary": "#c4c4e0",
+              "surface-variant": "#323443",
+              "surface-tint": "#adc6ff",
+              "outline": "#8c909f",
+              "background": "#101221",
+              "inverse-on-surface": "#2d2f3f",
+              "on-primary-container": "#00285d",
+              "secondary-fixed-dim": "#9fd580",
+              "on-error": "#690005",
+              "surface-container-lowest": "#0b0d1b",
+              "secondary-fixed": "#baf29a",
+              "on-tertiary": "#2d2f45",
+              "on-error-container": "#ffdad6",
+              "error": "#ffb4ab",
+              "surface-dim": "#101221",
+              "on-tertiary-fixed": "#181a2f",
+              "on-background": "#e1e1f6",
+              "surface-container-low": "#191b29",
+              "on-primary": "#002e6a",
+              "primary-container": "#4d8eff",
+              "error-container": "#93000a",
+              "secondary": "#9fd580",
+              "tertiary-fixed": "#e0e0fd",
+              "surface-container-highest": "#323443",
+              "inverse-surface": "#e1e1f6",
+              "on-secondary-fixed": "#072100",
+              "on-tertiary-fixed-variant": "#43455c",
+              "on-tertiary-container": "#26283e",
+              "on-primary-fixed": "#001a42",
+              "surface-bright": "#363848",
+              "tertiary-fixed-dim": "#c4c4e0",
+              "surface": "#101221",
+              "primary-fixed": "#d8e2ff",
+              "secondary-container": "#22510a",
+              "primary": "#adc6ff",
+              "on-secondary-fixed-variant": "#22510a",
+              "on-primary-fixed-variant": "#004395",
+              "outline-variant": "#424754",
+              "on-surface-variant": "#c2c6d6",
+              "primary-fixed-dim": "#adc6ff",
+              "tertiary-container": "#8d8fa9",
+              "on-secondary": "#113800",
+              "inverse-primary": "#005ac2",
+              "surface-container": "#1d1f2d",
+              "on-surface": "#e1e1f6"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0b0d1b; }
+        ::-webkit-scrollbar-thumb { background: #1d1f2d; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #272938; }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary/30 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 h-20 bg-[#101221] shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black text-[#ADC6FF] italic font-['Plus_Jakarta_Sans'] tracking-tight cursor-pointer">NeonMarket</span>
+<div class="hidden md:flex items-center gap-6 font-['Plus_Jakarta_Sans'] tracking-tight">
+<a class="text-[#94A3B8] hover:text-white transition-colors cursor-pointer" href="#">Marketplace</a>
+<a class="text-[#94A3B8] hover:text-white transition-colors cursor-pointer" href="#">Auctions</a>
+<a class="text-[#94A3B8] hover:text-white transition-colors cursor-pointer" href="#">Top-up</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 p-2 rounded-lg text-[#94A3B8] hover:bg-[#1D1F2D] cursor-pointer transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded-lg text-[#94A3B8] hover:bg-[#1D1F2D] cursor-pointer transition-all">
+<span class="material-symbols-outlined">chat_bubble</span>
+</div>
+<div class="h-10 w-10 rounded-full border-2 border-primary/20 overflow-hidden cursor-pointer active:scale-95 duration-200">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="Close-up portrait of a futuristic cyberpunk character with neon blue highlights and sleek digital headset" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz8rL_Vkkde6J2vJj3OyIfS9KJcy1J5lmW-4mwdOb41fztCAHM5X6ZyksI5Z1Rqb99EXlwd1BJE81lytihMyGx1ou0P-tm_LqJhMIlj48q5aZ0CUiWhAi2fdjJiDAr4YEBQW3OMXhj2rtFqonhQvdD6ZKLv8XqbrxhGzHjjb8GMXFSYMpD9xLw-8AQZTP-rrLplTISrbNsZhnUvi2Ovma28qAUoS7NTbHlCoJNFd4c8ZOcpLX4Jl88Hd6iywhxnt2F7RsfHJoNSw"/>
+</div>
+</div>
+</nav>
+<div class="flex pt-20 flex-grow">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col border-r border-white/5 fixed left-0 top-20 h-[calc(100vh-5rem)] w-64 bg-[#0B0D1B] bg-gradient-to-r from-[#101221] to-transparent">
+<div class="p-6 flex flex-col gap-1">
+<div class="flex items-center gap-3 px-4 py-3 my-1 rounded-lg text-[#64748B] hover:text-[#ADC6FF] hover:bg-[#101221] hover:translate-x-1 transition-all duration-300 cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">Dashboard</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 my-1 rounded-lg text-[#64748B] hover:text-[#ADC6FF] hover:bg-[#101221] hover:translate-x-1 transition-all duration-300 cursor-pointer">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">Messages</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 my-1 rounded-lg text-[#64748B] hover:text-[#ADC6FF] hover:bg-[#101221] hover:translate-x-1 transition-all duration-300 cursor-pointer">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">Wallet</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 my-1 rounded-lg text-[#64748B] hover:text-[#ADC6FF] hover:bg-[#101221] hover:translate-x-1 transition-all duration-300 cursor-pointer">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">Inventory</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 my-1 rounded-lg bg-[#1D1F2D] text-[#ADC6FF] shadow-[0_0_15px_rgba(173,198,255,0.1)] translate-x-1 transition-all duration-300 cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">Settings</span>
+</div>
+</div>
+<div class="mt-auto p-6 border-t border-white/5">
+<div class="flex items-center gap-3 px-4 py-3 my-1 rounded-lg text-[#64748B] hover:text-[#ADC6FF] hover:bg-[#101221] hover:translate-x-1 transition-all duration-300 cursor-pointer">
+<span class="material-symbols-outlined">headset_mic</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">Support</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 my-1 rounded-lg text-error hover:bg-error/10 hover:translate-x-1 transition-all duration-300 cursor-pointer">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">Log Out</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-grow lg:ml-64 p-8 bg-background">
+<div class="max-w-5xl mx-auto">
+<header class="mb-12">
+<h1 class="text-4xl font-extrabold tracking-tight text-on-surface mb-2">Profil Ayarları</h1>
+<p class="text-on-surface-variant">Hesabınızı yönetin, güvenlik ayarlarınızı güncelleyin ve tercihlerinizi kişiselleştirin.</p>
+</header>
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+<!-- Profile Identity Column -->
+<div class="xl:col-span-4 space-y-8">
+<section class="bg-surface-container rounded-xl p-8 flex flex-col items-center text-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent pointer-events-none"></div>
+<div class="relative mb-6">
+<div class="w-32 h-32 rounded-full border-4 border-surface-container-highest overflow-hidden shadow-2xl">
+<img alt="Profil Resmi" class="w-full h-full object-cover" data-alt="User profile avatar with vibrant futuristic aesthetics, wearing glowing headset in a dark tech-inspired background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJPumElt5Wy6qFic0Xs6j2JAqmkmwWeeoLxRhQvwc96KMNXwMGntOKMyrV2WdfrDFfOhI0k8L6ARuNdzefANfBGC63-gz5hOJtNAZvjAJP0FMs223shfPIC3KuDpwKF9vq5Diusq9QU0gPYcQMbo5MKWZKBJnmnqbSBjUexnelrXYEJGkT0IIyZRTkZJ_IrcUaIU1-HkEBspCAnJxxpsJuf_u1DlvRA9tXuczonxG07xesrqL030D51APrdRWSvTyaPsGNgytMDw"/>
+</div>
+<button class="absolute bottom-1 right-1 bg-primary text-on-primary-container p-2 rounded-full shadow-lg hover:scale-110 active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</div>
+<h2 class="text-xl font-bold text-on-surface mb-1">CyberUser_01</h2>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-xs font-bold rounded-full uppercase tracking-widest mb-6">Elite Seller</span>
+<div class="w-full space-y-3 pt-6 border-t border-white/5">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Üyelik Tarihi</span>
+<span class="text-on-surface font-medium">12.04.2023</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Tamamlanan Satış</span>
+<span class="text-on-surface font-medium">142</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Güven Skoru</span>
+<span class="text-secondary font-bold">%98</span>
+</div>
+</div>
+</section>
+<section class="bg-surface-container rounded-xl p-8">
+<h3 class="text-lg font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">security</span>
+                                Güvenlik Özeti
+                            </h3>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-3 bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<p class="text-sm font-semibold">E-posta Doğrulandı</p>
+<p class="text-xs text-on-surface-variant">neon***@market.com</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-3 bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<p class="text-sm font-semibold">Telefon Doğrulandı</p>
+<p class="text-xs text-on-surface-variant">+90 5** *** 45 67</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-3 bg-surface-container-low rounded-lg border border-primary/20">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<div>
+<p class="text-sm font-semibold">2FA Aktif</p>
+<p class="text-xs text-on-surface-variant">Hesabınız güvende</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Main Settings Column -->
+<div class="xl:col-span-8 space-y-8">
+<!-- Profile Details -->
+<section class="bg-surface-container rounded-xl p-8">
+<h3 class="text-xl font-bold mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">person</span>
+                                Kişisel Bilgiler
+                            </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-sm font-medium text-on-surface-variant ml-1">Kullanıcı Adı</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-4 focus:ring-2 focus:ring-primary/50 text-on-surface placeholder-outline-variant" type="text" value="CyberUser_01"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-medium text-on-surface-variant ml-1">Tam Ad Soyad</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-4 focus:ring-2 focus:ring-primary/50 text-on-surface placeholder-outline-variant" type="text" value="Neon User"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-medium text-on-surface-variant ml-1">E-posta Adresi</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-4 focus:ring-2 focus:ring-primary/50 text-on-surface placeholder-outline-variant" type="email" value="neonuser@market.com"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-medium text-on-surface-variant ml-1">Telefon Numarası</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-4 focus:ring-2 focus:ring-primary/50 text-on-surface placeholder-outline-variant" type="tel" value="+90 555 123 45 67"/>
+</div>
+</div>
+<div class="mt-10 flex justify-end">
+<button class="px-8 py-3 bg-primary text-on-primary font-bold rounded-lg hover:scale-[1.02] active:scale-95 transition-all shadow-lg shadow-primary/20">Değişiklikleri Kaydet</button>
+</div>
+</section>
+<!-- Security & Password -->
+<section class="bg-surface-container rounded-xl p-8">
+<h3 class="text-xl font-bold mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">lock</span>
+                                Şifre Değiştir
+                            </h3>
+<div class="grid grid-cols-1 gap-6 max-w-lg">
+<div class="space-y-2">
+<label class="text-sm font-medium text-on-surface-variant ml-1">Mevcut Şifre</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-4 focus:ring-2 focus:ring-primary/50 text-on-surface" placeholder="••••••••" type="password"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-medium text-on-surface-variant ml-1">Yeni Şifre</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-4 focus:ring-2 focus:ring-primary/50 text-on-surface" placeholder="Yeni şifrenizi girin" type="password"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-medium text-on-surface-variant ml-1">Yeni Şifre (Tekrar)</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-4 focus:ring-2 focus:ring-primary/50 text-on-surface" placeholder="Yeni şifrenizi onaylayın" type="password"/>
+</div>
+</div>
+<div class="mt-8">
+<button class="px-8 py-3 bg-surface-container-high text-on-surface font-semibold rounded-lg hover:bg-surface-container-highest transition-colors">Şifreyi Güncelle</button>
+</div>
+</section>
+<!-- Notification Preferences -->
+<section class="bg-surface-container rounded-xl p-8">
+<h3 class="text-xl font-bold mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">notifications_active</span>
+                                Bildirim Tercihleri
+                            </h3>
+<div class="space-y-6">
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-container-low">
+<div class="flex gap-4">
+<div class="w-10 h-10 flex items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div>
+<p class="font-bold">E-posta Bildirimleri</p>
+<p class="text-xs text-on-surface-variant">Kampanyalar ve duyurular hakkında bilgi alın.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-container-low">
+<div class="flex gap-4">
+<div class="w-10 h-10 flex items-center justify-center rounded-full bg-secondary/10 text-secondary">
+<span class="material-symbols-outlined">sms</span>
+</div>
+<div>
+<p class="font-bold">SMS Bildirimleri</p>
+<p class="text-xs text-on-surface-variant">İşlem ve güvenlik kodları telefonunuza gelsin.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-container-low">
+<div class="flex gap-4">
+<div class="w-10 h-10 flex items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">shopping_cart</span>
+</div>
+<div>
+<p class="font-bold">Satış Bildirimleri</p>
+<p class="text-xs text-on-surface-variant">İlanınız satıldığında anında haberdar olun.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full py-12 mt-auto bg-[#0B0D1B] border-t border-[#1D1F2D] flex flex-col items-center gap-6 px-12 text-center">
+<span class="text-[#ADC6FF] font-bold text-lg">NeonMarket</span>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-['Plus_Jakarta_Sans'] text-xs text-[#64748B] hover:text-white transition-colors hover:underline cursor-pointer" href="#">Terms of Service</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs text-[#64748B] hover:text-white transition-colors hover:underline cursor-pointer" href="#">Privacy Policy</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs text-[#64748B] hover:text-white transition-colors hover:underline cursor-pointer" href="#">Refund Policy</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs text-[#64748B] hover:text-white transition-colors hover:underline cursor-pointer" href="#">Seller Agreement</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs text-[#64748B] hover:text-white transition-colors hover:underline cursor-pointer" href="#">About Us</a>
+</div>
+<p class="font-['Plus_Jakarta_Sans'] text-xs text-[#64748B]">© 2024 NeonMarket. All rights reserved. Gaming ecosystem.</p>
+</footer>
+</body></html>

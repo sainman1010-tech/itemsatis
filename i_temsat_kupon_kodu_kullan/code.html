@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>İtemSatış v3 - Kupon Kodu Kullan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed-variant": "#004395",
+              "on-error-container": "#ffdad6",
+              "inverse-on-surface": "#2d2f3f",
+              "primary-fixed-dim": "#adc6ff",
+              "primary-container": "#4d8eff",
+              "outline-variant": "#424754",
+              "on-secondary-fixed-variant": "#22510a",
+              "on-tertiary-fixed-variant": "#43455c",
+              "secondary-fixed-dim": "#9fd580",
+              "on-error": "#690005",
+              "on-surface-variant": "#c2c6d6",
+              "surface-bright": "#363848",
+              "on-secondary-container": "#8ec370",
+              "surface-container-lowest": "#0b0d1b",
+              "on-primary": "#002e6a",
+              "surface": "#101221",
+              "on-primary-container": "#00285d",
+              "on-tertiary-container": "#26283e",
+              "outline": "#8c909f",
+              "on-secondary-fixed": "#072100",
+              "tertiary": "#c4c4e0",
+              "primary": "#adc6ff",
+              "inverse-surface": "#e1e1f6",
+              "on-tertiary": "#2d2f45",
+              "surface-container": "#1d1f2d",
+              "surface-dim": "#101221",
+              "secondary": "#9fd580",
+              "tertiary-fixed": "#e0e0fd",
+              "tertiary-container": "#8d8fa9",
+              "on-surface": "#e1e1f6",
+              "surface-tint": "#adc6ff",
+              "inverse-primary": "#005ac2",
+              "on-tertiary-fixed": "#181a2f",
+              "on-background": "#e1e1f6",
+              "on-primary-fixed": "#001a42",
+              "error": "#ffb4ab",
+              "surface-container-high": "#272938",
+              "on-secondary": "#113800",
+              "error-container": "#93000a",
+              "surface-container-highest": "#323443",
+              "secondary-fixed": "#baf29a",
+              "background": "#101221",
+              "surface-variant": "#323443",
+              "secondary-container": "#22510a",
+              "tertiary-fixed-dim": "#c4c4e0",
+              "surface-container-low": "#191b29",
+              "primary-fixed": "#d8e2ff"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      body { font-family: 'Plus Jakarta Sans', sans-serif; }
+      .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+      .glass-effect { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="w-full sticky top-0 z-50 bg-[#101221] shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+<div class="flex justify-between items-center px-8 h-20 w-full max-w-screen-2xl mx-auto font-plus-jakarta-sans tracking-tight">
+<div class="text-2xl font-black text-[#ADC6FF] tracking-tighter">İtemSatış v3</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-slate-400 hover:text-white transition-colors" href="#">Haberler</a>
+<a class="text-slate-400 hover:text-white transition-colors" href="#">Mağaza</a>
+<a class="text-slate-400 hover:text-white transition-colors" href="#">Destek</a>
+<a class="text-slate-400 hover:text-white transition-colors" href="#">İlanlar</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 mr-4">
+<button class="p-2 text-slate-400 hover:bg-[#272938] hover:scale-[1.02] transition-all rounded-lg">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-400 hover:bg-[#272938] hover:scale-[1.02] transition-all rounded-lg">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+</button>
+</div>
+<button class="px-5 py-2 text-blue-400 font-semibold hover:bg-[#272938] transition-all rounded-lg">Giriş Yap</button>
+<button class="px-5 py-2 bg-primary text-on-primary font-bold rounded-lg hover:scale-[1.02] active:scale-95 transition-all">Kayıt Ol</button>
+</div>
+</div>
+</nav>
+<div class="flex flex-1 w-full max-w-screen-2xl mx-auto relative">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col p-6 gap-2 h-full w-72 sticky top-20 border-r border-[#1D1F2D] bg-[#0B0D1B]">
+<div class="mb-8 px-4">
+<h3 class="text-white text-lg font-bold">Hesap Paneli</h3>
+<p class="text-slate-500 text-xs font-medium">Güvenli İşlem Merkezi</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-slate-400 px-4 py-3 hover:bg-[#1D1F2D]/50 transition-transform hover:translate-x-1 font-plus-jakarta-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span>Hesabım</span>
+</a>
+<a class="flex items-center gap-3 text-slate-400 px-4 py-3 hover:bg-[#1D1F2D]/50 transition-transform hover:translate-x-1 font-plus-jakarta-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="shield">shield</span>
+<span>Güvenlik Ayarları</span>
+</a>
+<!-- Active Tab: Kuponlarım (Mapping semantic intent) -->
+<a class="flex items-center gap-3 bg-[#1D1F2D] text-[#9FD580] rounded-lg px-4 py-3 transition-transform hover:translate-x-1 font-plus-jakarta-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="local_activity">local_activity</span>
+<span>Kuponlarım</span>
+</a>
+<a class="flex items-center gap-3 text-slate-400 px-4 py-3 hover:bg-[#1D1F2D]/50 transition-transform hover:translate-x-1 font-plus-jakarta-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span>Siparişlerim</span>
+</a>
+<a class="flex items-center gap-3 text-slate-400 px-4 py-3 hover:bg-[#1D1F2D]/50 transition-transform hover:translate-x-1 font-plus-jakarta-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="business">business</span>
+<span>Kurumsal</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-[#1D1F2D]">
+<button class="w-full py-3 bg-secondary-container text-on-secondary-container font-bold rounded-xl mb-4 hover:opacity-90 active:opacity-80 transition-all">
+                    Bakiye Yükle
+                </button>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:text-error transition-colors font-plus-jakarta-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Çıkış Yap</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-8 lg:p-12 overflow-hidden">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 text-xs text-on-surface-variant mb-8 uppercase tracking-widest font-medium">
+<span>Hesap Paneli</span>
+<span class="material-symbols-outlined text-[10px]">chevron_right</span>
+<span class="text-primary">Kupon Kodu Kullan</span>
+</div>
+<div class="max-w-4xl mx-auto space-y-12">
+<!-- Hero/Form Section (Bento Inspired) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Main Form Card -->
+<div class="md:col-span-8 bg-surface-container rounded-3xl p-8 relative overflow-hidden group">
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/10 rounded-full blur-3xl group-hover:bg-primary/20 transition-colors duration-700"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 bg-primary/20 rounded-2xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="redeem">redeem</span>
+</div>
+<div>
+<h1 class="text-2xl font-extrabold text-on-surface tracking-tight">Kupon Kodunuzu Girin</h1>
+<p class="text-on-surface-variant text-sm">Hediye bakiye veya indirim kazanmak için kodunuzu buraya yazın.</p>
+</div>
+</div>
+<form class="space-y-6">
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest border-none rounded-2xl py-5 px-6 text-on-surface placeholder:text-slate-600 focus:ring-2 focus:ring-primary/40 transition-all outline-none text-lg font-mono tracking-widest uppercase" placeholder="Örn: ITEM-2024-PROMO" type="text"/>
+<div class="absolute inset-y-0 right-4 flex items-center">
+<span class="material-symbols-outlined text-slate-600" data-icon="confirmation_number">confirmation_number</span>
+</div>
+</div>
+<button class="w-full py-5 bg-primary text-on-primary rounded-2xl font-black text-lg hover:scale-[1.01] active:scale-95 shadow-lg shadow-primary/10 transition-all" type="submit">
+                                    Kodu Aktif Et
+                                </button>
+</form>
+<div class="mt-8 flex items-center justify-center gap-8 border-t border-white/5 pt-8">
+<div class="flex items-center gap-2 text-secondary text-sm font-semibold">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span>Güvenli Onay</span>
+</div>
+<div class="flex items-center gap-2 text-secondary text-sm font-semibold">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+<span>256-bit Şifreleme</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Info/Side Bento Card -->
+<div class="md:col-span-4 bg-surface-container-high rounded-3xl p-8 flex flex-col justify-between border-none relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent"></div>
+<div class="relative z-10">
+<span class="text-xs font-bold text-secondary-container bg-secondary px-3 py-1 rounded-full uppercase tracking-tighter mb-4 inline-block">Yardım</span>
+<h2 class="text-lg font-bold text-on-surface leading-snug mb-3">Kupon Kodunu Nereden Alırım?</h2>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                                Sosyal medya çekilişlerimizi takip ederek veya özel kampanya dönemlerinde kupon kodu kazanabilirsiniz.
+                            </p>
+</div>
+<div class="relative z-10 mt-6">
+<img alt="coupon help" class="w-full h-32 object-cover rounded-2xl opacity-80" data-alt="abstract tech representation of digital coupons and gift cards with soft glowing edges on dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAh0WuT0YKV2LsO1a35tlLuk7USp5CTb4zxf_rQZHV1xFNEexCc6skO86TybN9c-g2Yxk1xOx_cbwZzBuUmIIoP6tLb_yexuRsO8beWtl2ElqXkLYVJkO8JCuFqPL3c390syxQRy3ufRfQ49yRQWUBsNmdX37EuAcssmuJI_kyER1pFAexPlmUE_CVwXhax6lE0CuK6kXcl6QjyoJOauodoSEef-Fp5FdWKbGonS5YL8JBzISY9UJdomEMdCRD09Xw7LOIe5y4vzA"/>
+</div>
+</div>
+</div>
+<!-- Previous Coupons List (Table-less High-End Layout) -->
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="text-xl font-bold text-on-surface flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500" data-icon="history">history</span>
+                            Daha önce kullandığınız kuponlar
+                        </h3>
+<span class="text-xs text-slate-500 uppercase tracking-widest font-bold">Son 30 Gün</span>
+</div>
+<div class="space-y-4">
+<!-- Coupon Item 1 -->
+<div class="bg-surface-container-low p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-surface-container transition-all group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-[#1D1F2D] rounded-xl flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<div class="font-mono text-on-surface font-bold">NEWUSER-2024</div>
+<div class="text-xs text-slate-500">Kullanım Tarihi: 12 Mart 2024</div>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<div class="text-secondary font-bold">+50.00 TL</div>
+<div class="text-[10px] text-slate-600 uppercase tracking-widest">Bakiye Yüklendi</div>
+</div>
+<span class="material-symbols-outlined text-slate-700 group-hover:text-primary transition-colors" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Coupon Item 2 -->
+<div class="bg-surface-container-low p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-surface-container transition-all group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-[#1D1F2D] rounded-xl flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<div class="font-mono text-on-surface font-bold">GAMER-WEEK-10</div>
+<div class="text-xs text-slate-500">Kullanım Tarihi: 05 Mart 2024</div>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<div class="text-secondary font-bold">%10 İndirim</div>
+<div class="text-[10px] text-slate-600 uppercase tracking-widest">Mağaza İndirimi</div>
+</div>
+<span class="material-symbols-outlined text-slate-700 group-hover:text-primary transition-colors" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Coupon Item 3 -->
+<div class="bg-surface-container-low p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-surface-container transition-all group opacity-60">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-[#1D1F2D] rounded-xl flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="cancel">cancel</span>
+</div>
+<div>
+<div class="font-mono text-on-surface font-bold">EXPIRED-CODE-XX</div>
+<div class="text-xs text-slate-500">Kullanım Tarihi: 28 Şubat 2024</div>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<div class="text-error font-bold">Geçersiz</div>
+<div class="text-[10px] text-slate-600 uppercase tracking-widest">Süresi Dolmuş</div>
+</div>
+<span class="material-symbols-outlined text-slate-700 group-hover:text-primary transition-colors" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+</div>
+<button class="w-full py-4 text-slate-500 hover:text-primary transition-colors text-xs font-bold uppercase tracking-widest">
+                        Tüm Geçmişi Görüntüle
+                    </button>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full mt-auto border-t border-[#1D1F2D] bg-[#0B0D1B]">
+<div class="py-12 px-8 flex flex-col md:flex-row justify-between items-center max-w-screen-2xl mx-auto font-plus-jakarta-sans text-xs uppercase tracking-widest">
+<div class="text-blue-400 font-bold mb-6 md:mb-0">İtemSatış v3</div>
+<div class="flex flex-wrap justify-center gap-8 mb-6 md:mb-0">
+<a class="text-slate-500 hover:text-blue-300 transition-colors" href="#">Hakkımızda</a>
+<a class="text-slate-500 hover:text-blue-300 transition-colors" href="#">Kullanıcı Sözleşmesi</a>
+<a class="text-slate-500 hover:text-blue-300 transition-colors" href="#">KVKK</a>
+<a class="text-slate-500 hover:text-blue-300 transition-colors" href="#">İletişim</a>
+</div>
+<div class="text-slate-500">
+                © 2024 İtemSatış. Tüm hakları saklıdır.
+            </div>
+</div>
+</footer>
+</body></html>

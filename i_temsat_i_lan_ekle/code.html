@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NeonMarket | Yeni İlan Oluştur</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-high": "#272938",
+                        "on-secondary-container": "#8ec370",
+                        "tertiary": "#c4c4e0",
+                        "surface-variant": "#323443",
+                        "surface-tint": "#adc6ff",
+                        "outline": "#8c909f",
+                        "background": "#101221",
+                        "inverse-on-surface": "#2d2f3f",
+                        "on-primary-container": "#00285d",
+                        "secondary-fixed-dim": "#9fd580",
+                        "on-error": "#690005",
+                        "surface-container-lowest": "#0b0d1b",
+                        "secondary-fixed": "#baf29a",
+                        "on-tertiary": "#2d2f45",
+                        "on-error-container": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "surface-dim": "#101221",
+                        "on-tertiary-fixed": "#181a2f",
+                        "on-background": "#e1e1f6",
+                        "surface-container-low": "#191b29",
+                        "on-primary": "#002e6a",
+                        "primary-container": "#4d8eff",
+                        "error-container": "#93000a",
+                        "secondary": "#9fd580",
+                        "tertiary-fixed": "#e0e0fd",
+                        "surface-container-highest": "#323443",
+                        "inverse-surface": "#e1e1f6",
+                        "on-secondary-fixed": "#072100",
+                        "on-tertiary-fixed-variant": "#43455c",
+                        "on-tertiary-container": "#26283e",
+                        "on-primary-fixed": "#001a42",
+                        "surface-bright": "#363848",
+                        "tertiary-fixed-dim": "#c4c4e0",
+                        "surface": "#101221",
+                        "primary-fixed": "#d8e2ff",
+                        "secondary-container": "#22510a",
+                        "primary": "#adc6ff",
+                        "on-secondary-fixed-variant": "#22510a",
+                        "on-primary-fixed-variant": "#004395",
+                        "outline-variant": "#424754",
+                        "on-surface-variant": "#c2c6d6",
+                        "primary-fixed-dim": "#adc6ff",
+                        "tertiary-container": "#8d8fa9",
+                        "on-secondary": "#113800",
+                        "inverse-primary": "#005ac2",
+                        "surface-container": "#1d1f2d",
+                        "on-surface": "#e1e1f6"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #101221; color: #e1e1f6; }
+        .glass-panel {
+            background: rgba(29, 31, 45, 0.7);
+            backdrop-filter: blur(12px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 h-20 bg-[#101221] shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black text-[#ADC6FF] italic font-['Plus_Jakarta_Sans'] tracking-tight">NeonMarket</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-[#94A3B8] hover:text-white transition-colors font-medium" href="#">Marketplace</a>
+<a class="text-[#94A3B8] hover:text-white transition-colors font-medium" href="#">Auctions</a>
+<a class="text-[#94A3B8] hover:text-white transition-colors font-medium" href="#">Top-up</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-[#1D1F2D] p-2 rounded-lg transition-all">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-[#1D1F2D] p-2 rounded-lg transition-all">chat_bubble</button>
+<div class="h-10 w-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="close-up portrait of a young man with a slight smile in a dark aesthetic setting with blue rim lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBURQsrEBVbtvO8x3E7zoJ-jbSwvn-aGMwEZQgt1d9KC1cHPhnj9EKLZZrK4ARxO6I9H_MZdw15R0iagvefbx219CccpX317ohz1JruAiRJulEBU_0NwuuMCV81BkTs9Fv1bLccP5wM9cQhVGUHCWHwZH3B7aEZAWQUunPM_7wuIAmFAcwE2MmomE1OCKIM5AfROeJiYHfSZOuYjeh3rKjOHrkMV0eJlvRLuGAvkjCCBUJK9g-J_5lKf8dCmHJ2KFhWHzgtDZwhQQ"/>
+</div>
+</div>
+</header>
+<!-- Sidebar (Suppressed for transactional flow - but included as structural reference for desktop) -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-20 h-[calc(100vh-5rem)] w-64 border-r border-white/5 bg-[#0B0D1B] bg-gradient-to-r from-[#101221] to-transparent">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">dashboard</span>
+</div>
+<div>
+<p class="text-on-surface font-bold text-sm">CyberUser_01</p>
+<p class="text-primary text-[10px] uppercase tracking-widest font-black">Elite Seller</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#64748B] hover:text-[#ADC6FF] hover:bg-[#101221] hover:translate-x-1 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-[#1D1F2D] text-[#ADC6FF] shadow-[0_0_15px_rgba(173,198,255,0.1)]" href="#">
+<span class="material-symbols-outlined">add_box</span>
+<span class="text-sm font-medium">İlan Ekle</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#64748B] hover:text-[#ADC6FF] hover:bg-[#101221] hover:translate-x-1 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-sm font-medium">Wallet</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-6 border-t border-white/5">
+<button class="w-full py-3 px-4 bg-primary text-on-primary-container rounded-lg font-bold text-sm hover:scale-[1.02] active:scale-95 transition-all">
+                Withdraw Funds
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-28 pb-12 px-6 lg:ml-64 bg-background">
+<div class="max-w-6xl mx-auto">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 text-on-surface-variant text-sm mb-6">
+<span>Pazar Yeri</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary font-medium">İlan Ekle</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Form Section -->
+<div class="lg:col-span-8 space-y-6">
+<section class="glass-panel p-8 rounded-xl border-l-4 border-primary">
+<h1 class="text-3xl font-black text-on-surface mb-2 tracking-tight">Yeni İlan Oluştur</h1>
+<p class="text-on-surface-variant text-sm">Ürününüzü binlerce oyuncuya ulaştırmak için aşağıdaki detayları doldurun.</p>
+</section>
+<div class="space-y-6">
+<!-- Oyun Seçimi -->
+<div class="group">
+<label class="block text-primary text-xs font-black uppercase tracking-widest mb-2 px-1">Oyun Seçimi</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border-0 rounded-lg py-4 px-5 text-on-surface focus:ring-2 focus:ring-primary/40 appearance-none transition-all">
+<option>League of Legends</option>
+<option>Valorant</option>
+<option>CS2: Counter-Strike</option>
+<option>World of Warcraft</option>
+<option>Knight Online</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
+</div>
+</div>
+<!-- İlan Başlığı -->
+<div class="group">
+<label class="block text-primary text-xs font-black uppercase tracking-widest mb-2 px-1">İlan Başlığı</label>
+<input class="w-full bg-surface-container-lowest border-0 rounded-lg py-4 px-5 text-on-surface placeholder:text-outline/50 focus:ring-2 focus:ring-primary/40 transition-all" placeholder="Örn: 150+ Skinli Gold 4 Hesap" type="text"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Fiyat -->
+<div>
+<label class="block text-primary text-xs font-black uppercase tracking-widest mb-2 px-1">Fiyat (TL)</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-0 rounded-lg py-4 px-5 text-on-surface focus:ring-2 focus:ring-primary/40 transition-all" placeholder="0.00" type="number"/>
+<span class="absolute right-5 top-1/2 -translate-y-1/2 font-bold text-outline">₺</span>
+</div>
+</div>
+<!-- Görsel Yükle -->
+<div>
+<label class="block text-primary text-xs font-black uppercase tracking-widest mb-2 px-1">İlan Görselleri</label>
+<button class="w-full h-14 bg-surface-container border-2 border-dashed border-outline-variant rounded-lg flex items-center justify-center gap-3 text-on-surface-variant hover:border-primary hover:text-primary transition-all">
+<span class="material-symbols-outlined">cloud_upload</span>
+<span class="text-sm font-semibold">Görsel Seç veya Sürükle</span>
+</button>
+</div>
+</div>
+<!-- İlan Açıklaması -->
+<div class="group">
+<label class="block text-primary text-xs font-black uppercase tracking-widest mb-2 px-1">İlan Açıklaması</label>
+<textarea class="w-full bg-surface-container-lowest border-0 rounded-lg py-4 px-5 text-on-surface placeholder:text-outline/50 focus:ring-2 focus:ring-primary/40 transition-all resize-none" placeholder="Hesap içeriğini, nadir eşyaları ve diğer detayları buraya yazın..." rows="6"></textarea>
+</div>
+<div class="pt-6">
+<button class="w-full md:w-auto px-12 py-4 bg-primary text-on-primary-container rounded-lg font-black text-lg shadow-[0_4px_20px_rgba(173,198,255,0.3)] hover:scale-[1.03] active:scale-95 transition-all">
+                                İLANI YAYINLA
+                            </button>
+</div>
+</div>
+</div>
+<!-- Info Section -->
+<div class="lg:col-span-4 space-y-6">
+<div class="bg-surface-container rounded-xl overflow-hidden shadow-xl">
+<div class="p-6 bg-secondary/10 border-b border-secondary/20 flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">verified_user</span>
+<h3 class="font-bold text-secondary tracking-tight">Güvenli İlan Verme Kuralları</h3>
+</div>
+<div class="p-6 space-y-5">
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0 text-xs font-bold text-primary">1</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Hesap bilgilerinizi asla açıklama alanına yazmayın.</p>
+</div>
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0 text-xs font-bold text-primary">2</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Görsellerde kullanıcı adınızın gizli olduğundan emin olun.</p>
+</div>
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0 text-xs font-bold text-primary">3</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Ödemelerinizi her zaman sistem üzerinden gerçekleştirin.</p>
+</div>
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0 text-xs font-bold text-primary">4</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Gerçekçi fiyatlar belirleyerek satış şansınızı artırın.</p>
+</div>
+</div>
+</div>
+<!-- Promo Card -->
+<div class="relative rounded-xl overflow-hidden h-64 group cursor-pointer">
+<img alt="Featured background" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="vibrant esports arena background with neon blue and purple stage lights and empty gaming setups" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK7TSVITSCRNd46CBNBnqs2h4PXEmvSk9VaQNfywIfeV-ggnI2NeAD15lCMJi1HHdbilqYew4ncM4gFB7VAVFkhZA83p6MwEBZ14YKNNjuNKVS_74ELKWRl7C17huHqPhz9K-kCByCNAuO5gOJfE0ypeRNdczd7Dtnyrc2Y7ZSi63RVLChHYJuoSb5ibMPcV-XuqpgmuQ-w8XAxlnQth6rUGP-WiJeqVn0y6amz3qyW7n_ZSusi-tPlA0RmSKwJCF6m86ZwaEowQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent p-6 flex flex-col justify-end">
+<span class="text-[10px] font-black bg-primary text-on-primary-container px-2 py-1 rounded w-fit mb-2">PREMIUM İLAN</span>
+<h4 class="text-lg font-bold text-white mb-1">İlanını Öne Çıkar</h4>
+<p class="text-xs text-on-surface-variant">Daha hızlı satmak için doping seçeneklerini inceleyin.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 bg-[#0B0D1B] border-t border-[#1D1F2D] flex flex-col items-center gap-6 px-12 text-center">
+<div class="flex items-center gap-8 mb-4">
+<span class="text-[#ADC6FF] font-bold text-xl italic tracking-tighter">NeonMarket</span>
+<div class="flex gap-6">
+<a class="text-xs text-[#64748B] hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="text-xs text-[#64748B] hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="text-xs text-[#64748B] hover:text-white transition-colors" href="#">Refund Policy</a>
+<a class="text-xs text-[#64748B] hover:text-white transition-colors" href="#">About Us</a>
+</div>
+</div>
+<p class="text-xs text-[#64748B]">© 2024 NeonMarket. All rights reserved. Gaming ecosystem.</p>
+</footer>
+</body></html>

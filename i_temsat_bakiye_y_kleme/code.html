@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel { backdrop-filter: blur(12px); background: rgba(29, 31, 45, 0.8); }
+        input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-error": "#690005",
+                        "secondary-fixed": "#baf29a",
+                        "tertiary": "#c4c4e0",
+                        "primary-fixed-dim": "#adc6ff",
+                        "outline-variant": "#424754",
+                        "surface-dim": "#101221",
+                        "on-surface-variant": "#c2c6d6",
+                        "surface-container-low": "#191b29",
+                        "on-secondary-fixed-variant": "#22510a",
+                        "on-secondary-fixed": "#072100",
+                        "on-secondary": "#113800",
+                        "surface-bright": "#363848",
+                        "secondary-container": "#22510a",
+                        "primary-fixed": "#d8e2ff",
+                        "inverse-surface": "#e1e1f6",
+                        "surface-tint": "#adc6ff",
+                        "on-primary": "#002e6a",
+                        "on-background": "#e1e1f6",
+                        "surface-container-highest": "#323443",
+                        "surface": "#101221",
+                        "on-primary-container": "#00285d",
+                        "on-tertiary": "#2d2f45",
+                        "surface-container-high": "#272938",
+                        "on-tertiary-container": "#26283e",
+                        "tertiary-fixed": "#e0e0fd",
+                        "on-tertiary-fixed": "#181a2f",
+                        "on-surface": "#e1e1f6",
+                        "inverse-primary": "#005ac2",
+                        "error": "#ffb4ab",
+                        "primary-container": "#4d8eff",
+                        "on-primary-fixed-variant": "#004395",
+                        "primary": "#adc6ff",
+                        "error-container": "#93000a",
+                        "tertiary-fixed-dim": "#c4c4e0",
+                        "surface-variant": "#323443",
+                        "surface-container": "#1d1f2d",
+                        "secondary": "#9fd580",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-lowest": "#0b0d1b",
+                        "secondary-fixed-dim": "#9fd580",
+                        "outline": "#8c909f",
+                        "inverse-on-surface": "#2d2f3f",
+                        "on-tertiary-fixed-variant": "#43455c",
+                        "background": "#101221",
+                        "on-primary-fixed": "#001a42",
+                        "tertiary-container": "#8d8fa9",
+                        "on-secondary-container": "#8ec370"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface-dim text-on-surface antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 h-16 bg-[#101221] shadow-[0px_4px_20px_rgba(0,0,0,0.4)] flex justify-between items-center px-6 lg:px-12">
+<div class="flex items-center gap-8">
+<div class="text-2xl font-black italic tracking-tighter text-[#ADC6FF]">İtemSatış</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-[#94A3B8] hover:text-[#ADC6FF] transition-colors font-['Plus_Jakarta_Sans'] text-sm" href="#">Pazar Yeri</a>
+<a class="text-[#94A3B8] hover:text-[#ADC6FF] transition-colors font-['Plus_Jakarta_Sans'] text-sm" href="#">Haberler</a>
+<a class="text-[#94A3B8] hover:text-[#ADC6FF] transition-colors font-['Plus_Jakarta_Sans'] text-sm" href="#">Destek</a>
+<a class="text-[#94A3B8] hover:text-[#ADC6FF] transition-colors font-['Plus_Jakarta_Sans'] text-sm" href="#">İlanlarım</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-3 text-[#94A3B8]">
+<button class="hover:bg-[#272938] p-2 rounded-full transition-all duration-300"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="hover:bg-[#272938] p-2 rounded-full transition-all duration-300"><span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span></button>
+<button class="hover:bg-[#272938] p-2 rounded-full transition-all duration-300 active:scale-95"><span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span></button>
+</div>
+<button class="bg-[#ADC6FF] text-[#002e6a] px-5 py-2 rounded-lg font-bold text-sm hover:scale-105 transition-all duration-300 active:scale-95">Bakiye Yükle</button>
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="high-quality gaming avatar of a stylized pro player with neon blue lighting accents and dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQpKZfi0T8Aoy6ZgF1SPX-UX2ozmbhIg6qyJPYZlkSuNs9S_WgE4hphWUd702sFR21-fv3mUGxd9M-a38A-AXp63ebWhJXAVBjrMFwxbgPx0gHW7ooCdznubLGJDtJrumlT6vOQmDv2zI7tZgmLSzwi9Xmlj4NEo6m1n0k3oyi1WPxv-V9-9n8xbRONMgf9pqTqReOOmhfYGgEfmOOe3_xkOA2UUPR7cvXO7hvj-L1jBDYt6kXaSo_hzY0DqGgt1jyk_WVXx18Bw"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-[#101221] hidden lg:flex flex-col py-6 gap-2">
+<div class="px-6 mb-6">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary">person</span>
+</div>
+<div>
+<div class="text-sm font-bold text-on-surface">Oyuncu Paneli</div>
+<div class="text-xs text-secondary">Pro Üye</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-4 px-6 py-3 text-[#94A3B8] hover:bg-[#1D1F2D]/50 hover:text-white transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="article">article</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">Haber Detay</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-[#94A3B8] hover:bg-[#1D1F2D]/50 hover:text-white transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard_customize">dashboard_customize</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">İlan Yönetimi</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-[#94A3B8] hover:bg-[#1D1F2D]/50 hover:text-white transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart_checkout">shopping_cart_checkout</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">Sipariş Takibi</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 bg-[#1D1F2D] text-[#ADC6FF] rounded-r-full shadow-[4px_0_0_0_#ADC6FF]" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">Bakiye İşlemleri</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-[#94A3B8] hover:bg-[#1D1F2D]/50 hover:text-white transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">Ayarlar</span>
+</a>
+</div>
+<div class="mt-auto px-6 pb-6">
+<button class="w-full bg-surface-container-high hover:bg-surface-container-highest text-primary py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                İlan Ver
+            </button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="lg:ml-64 mt-16 flex-grow p-6 lg:p-12">
+<div class="max-w-6xl mx-auto">
+<div class="mb-10">
+<h1 class="text-4xl font-extrabold text-on-surface tracking-tight mb-2">Bakiye Yükle</h1>
+<p class="text-on-surface-variant text-lg">Ödeme yöntemi seçin ve hesabınıza anında bakiye tanımlayın.</p>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+<!-- Left Column: Payment Methods & Amount -->
+<div class="xl:col-span-2 space-y-8">
+<!-- Payment Methods Bento Grid -->
+<section>
+<h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">account_balance</span>
+                            Ödeme Yöntemi Seçin
+                        </h2>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+<!-- Card -->
+<button class="group relative flex flex-col items-center justify-center p-6 bg-surface-container hover:bg-surface-container-high rounded-xl transition-all border-2 border-primary ring-4 ring-primary/20">
+<span class="material-symbols-outlined text-3xl text-primary mb-3" data-icon="credit_card">credit_card</span>
+<span class="text-sm font-bold">Kredi Kartı</span>
+<div class="absolute -top-2 -right-2 bg-secondary text-on-secondary text-[10px] px-2 py-0.5 rounded-full font-black uppercase tracking-wider">Hızlı</div>
+</button>
+<!-- Card -->
+<button class="group flex flex-col items-center justify-center p-6 bg-surface-container hover:bg-surface-container-high rounded-xl transition-all border-2 border-transparent">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant group-hover:text-primary mb-3" data-icon="account_balance">account_balance</span>
+<span class="text-sm font-bold">EFT / Havale</span>
+</button>
+<!-- Card -->
+<button class="group flex flex-col items-center justify-center p-6 bg-surface-container hover:bg-surface-container-high rounded-xl transition-all border-2 border-transparent">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant group-hover:text-primary mb-3" data-icon="wallet">wallet</span>
+<span class="text-sm font-bold">Papara</span>
+</button>
+<!-- Card -->
+<button class="group flex flex-col items-center justify-center p-6 bg-surface-container hover:bg-surface-container-high rounded-xl transition-all border-2 border-transparent">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant group-hover:text-primary mb-3" data-icon="smartphone">smartphone</span>
+<span class="text-sm font-bold">Mobil Ödeme</span>
+</button>
+</div>
+</section>
+<!-- Amount Selection -->
+<section class="p-8 bg-surface-container rounded-xl">
+<h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">payments</span>
+                            Yüklenecek Tutar
+                        </h2>
+<div class="grid grid-cols-3 md:grid-cols-6 gap-3 mb-8">
+<button class="py-3 bg-surface-container-high hover:bg-primary hover:text-on-primary rounded-lg font-bold transition-all">25 ₺</button>
+<button class="py-3 bg-surface-container-high hover:bg-primary hover:text-on-primary rounded-lg font-bold transition-all ring-2 ring-primary">50 ₺</button>
+<button class="py-3 bg-surface-container-high hover:bg-primary hover:text-on-primary rounded-lg font-bold transition-all">100 ₺</button>
+<button class="py-3 bg-surface-container-high hover:bg-primary hover:text-on-primary rounded-lg font-bold transition-all">250 ₺</button>
+<button class="py-3 bg-surface-container-high hover:bg-primary hover:text-on-primary rounded-lg font-bold transition-all">500 ₺</button>
+<button class="py-3 bg-surface-container-high hover:bg-primary hover:text-on-primary rounded-lg font-bold transition-all">1000 ₺</button>
+</div>
+<div class="relative group">
+<label class="absolute -top-3 left-4 bg-surface-container px-2 text-xs font-bold text-primary tracking-widest uppercase">Özel Tutar</label>
+<div class="flex items-center bg-surface-container-lowest rounded-xl p-4 group-focus-within:ring-2 group-focus-within:ring-primary/50 transition-all shadow-inner">
+<input class="w-full bg-transparent border-none focus:ring-0 text-3xl font-black text-on-surface p-0 placeholder:text-surface-container-highest" placeholder="0.00" type="number" value="50"/>
+<span class="text-3xl font-black text-primary ml-4">₺</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Order Summary -->
+<div class="space-y-6">
+<div class="sticky top-24 p-8 bg-surface-container-high rounded-xl shadow-2xl border-t-4 border-primary">
+<h2 class="text-xl font-bold mb-8">Ödeme Özeti</h2>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between text-on-surface-variant">
+<span>Ara Toplam</span>
+<span class="font-medium">50,00 ₺</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>İşlem Ücreti</span>
+<span class="font-medium text-secondary">0,00 ₺</span>
+</div>
+<div class="pt-4 border-t border-surface-container-highest flex justify-between items-end">
+<span class="text-lg font-bold">Toplam Ödeme</span>
+<div class="text-right">
+<div class="text-3xl font-black text-primary">50,00 ₺</div>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-black text-lg hover:scale-[1.02] transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2">
+                                Ödemeye Geç
+                                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<p class="text-[10px] text-center text-on-surface-variant px-4">
+                                "Ödemeye Geç" butonuna tıklayarak <a class="text-primary hover:underline" href="#">Kullanım Koşullarını</a> kabul etmiş sayılırsınız.
+                            </p>
+</div>
+</div>
+<!-- Security Badge Section -->
+<div class="flex flex-col items-center gap-4 pt-4">
+<div class="flex items-center gap-6 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-4xl mb-1" data-icon="verified_user">verified_user</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">SSL Secured</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-4xl mb-1" data-icon="lock">lock</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">3D Secure</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-4xl mb-1" data-icon="shield">shield</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">PCI DSS</span>
+</div>
+</div>
+<p class="text-[10px] text-on-surface-variant text-center max-w-[200px]">
+                            Tüm ödeme işlemleriniz 256-bit SSL sertifikası ile şifrelenmektedir.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 mt-auto bg-gradient-to-t from-[#101221] to-[#0B0D1B] flex flex-col items-center justify-center gap-6 border-t border-[#1D1F2D]">
+<div class="text-lg font-bold text-[#ADC6FF]">İtemSatış</div>
+<div class="flex flex-wrap justify-center gap-8 px-6">
+<a class="text-xs uppercase tracking-widest text-[#475569] hover:text-[#ADC6FF] hover:underline underline-offset-4 transition-opacity" href="#">Kullanım Koşulları</a>
+<a class="text-xs uppercase tracking-widest text-[#475569] hover:text-[#ADC6FF] hover:underline underline-offset-4 transition-opacity" href="#">Gizlilik Politikası</a>
+<a class="text-xs uppercase tracking-widest text-[#475569] hover:text-[#ADC6FF] hover:underline underline-offset-4 transition-opacity" href="#">İletişim</a>
+<a class="text-xs uppercase tracking-widest text-[#475569] hover:text-[#ADC6FF] hover:underline underline-offset-4 transition-opacity" href="#">Sıkça Sorulan Sorular</a>
+</div>
+<p class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#9FD580]">
+            © 2024 İtemSatış - Neon Nocturne Edition
+        </p>
+</footer>
+</body></html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-error": "#690005",
+                        "secondary-fixed": "#baf29a",
+                        "tertiary": "#c4c4e0",
+                        "primary-fixed-dim": "#adc6ff",
+                        "outline-variant": "#424754",
+                        "surface-dim": "#101221",
+                        "on-surface-variant": "#c2c6d6",
+                        "surface-container-low": "#191b29",
+                        "on-secondary-fixed-variant": "#22510a",
+                        "on-secondary-fixed": "#072100",
+                        "on-secondary": "#113800",
+                        "surface-bright": "#363848",
+                        "secondary-container": "#22510a",
+                        "primary-fixed": "#d8e2ff",
+                        "inverse-surface": "#e1e1f6",
+                        "surface-tint": "#adc6ff",
+                        "on-primary": "#002e6a",
+                        "on-background": "#e1e1f6",
+                        "surface-container-highest": "#323443",
+                        "surface": "#101221",
+                        "on-primary-container": "#00285d",
+                        "on-tertiary": "#2d2f45",
+                        "surface-container-high": "#272938",
+                        "on-tertiary-container": "#26283e",
+                        "tertiary-fixed": "#e0e0fd",
+                        "on-tertiary-fixed": "#181a2f",
+                        "on-surface": "#e1e1f6",
+                        "inverse-primary": "#005ac2",
+                        "error": "#ffb4ab",
+                        "primary-container": "#4d8eff",
+                        "on-primary-fixed-variant": "#004395",
+                        "primary": "#adc6ff",
+                        "error-container": "#93000a",
+                        "tertiary-fixed-dim": "#c4c4e0",
+                        "surface-variant": "#323443",
+                        "surface-container": "#1d1f2d",
+                        "secondary": "#9fd580",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-lowest": "#0b0d1b",
+                        "secondary-fixed-dim": "#9fd580",
+                        "outline": "#8c909f",
+                        "inverse-on-surface": "#2d2f3f",
+                        "on-tertiary-fixed-variant": "#43455c",
+                        "background": "#101221",
+                        "on-primary-fixed": "#001a42",
+                        "tertiary-container": "#8d8fa9",
+                        "on-secondary-container": "#8ec370"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface-dim text-on-surface antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 h-16 bg-[#101221] shadow-[0px_4px_20px_rgba(0,0,0,0.4)] flex justify-between items-center px-6 lg:px-12 font-['Plus_Jakarta_Sans'] antialiased tracking-tight">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black italic tracking-tighter text-[#ADC6FF]">İtemSatış</span>
+<div class="hidden lg:flex items-center gap-6">
+<a class="text-[#94A3B8] hover:text-[#ADC6FF] transition-colors" href="#">Pazar Yeri</a>
+<a class="text-[#94A3B8] hover:text-[#ADC6FF] transition-colors" href="#">Haberler</a>
+<a class="text-[#94A3B8] hover:text-[#ADC6FF] transition-colors" href="#">Destek</a>
+<a class="text-[#ADC6FF] border-b-2 border-[#ADC6FF] pb-1" href="#">İlanlarım</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-3">
+<button class="p-2 text-[#94A3B8] hover:bg-[#272938] hover:scale-105 transition-all duration-300 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-[#94A3B8] hover:bg-[#272938] hover:scale-105 transition-all duration-300 rounded-full">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+<button class="p-2 text-[#94A3B8] hover:bg-[#272938] hover:scale-105 transition-all duration-300 rounded-full">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</button>
+</div>
+<button class="hidden md:flex items-center px-4 py-2 bg-primary-container text-on-primary-container rounded-lg font-bold hover:scale-105 transition-all active:scale-95 duration-150">
+                Bakiye Yükle
+            </button>
+<img alt="Kullanıcı Profili" class="w-10 h-10 rounded-full border-2 border-primary/20" data-alt="close-up portrait of a professional gamer with neon lighting highlights on their face against a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDQUFoJ9g_RAvhEJ-tuTlHNdJNqgz84TYhfN_tpk_hDnKTwdpiMDcI_uK8afj7AipOIagVnlSkPSkeJbggAtFUvPuAjvmoP6ZqmGsba2sII4hfFLfaU5ZFk9Dp5KfM5tL6sM2HH773znwlhgCWW4utG-lDwKbOj4l0TcVorQKEI0ZxCgHK63kBAq4N11_uuFofXTN8K-2JWfkc87DYCNKM--8kxfXKLiOIF3nl1DCeKq1TvveqFQ_J0Uo4vEXXt0SyQrDKHYBZfA"/>
+</div>
+</nav>
+<div class="flex flex-1 pt-16">
+<!-- SideNavBar -->
+<aside class="hidden md:flex fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-[#101221] flex-col py-6 gap-2">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<img alt="Oyuncu Avatar" class="w-10 h-10 rounded-xl" data-alt="stylized 3D gaming avatar with futuristic headset and glowing cyan accents on a dark purple background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtI8gDIHWwMAdxoyTL25JbpzhIxCETpECQCVKwEXOnb27c9h2iVBUTIZAhM3-Swx3XEGfYkGNKcYynJo1wA0EVjeeGxDH9w9BxqzzoP0RUOZphBp9loBQGUZ148nZkQQU_eR9ptD_euYXy1_Zjl31yeGYxQLi9NXDI8qmj5Qo2uWUpZDeqxqOIWKxUeQ0rhu4PbIWZO3jQMPplLrjZvH0BHhY1OuF95POocRuu_sqGhvBV4AV1nmUklYeujACO_L6FawSmc7Wo-Q"/>
+<div>
+<p class="text-[#ADC6FF] font-bold">Oyuncu Paneli</p>
+<p class="text-[#94A3B8] text-xs">Pro Üye</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-1 px-4">
+<a class="flex items-center gap-3 px-4 py-3 text-[#94A3B8] hover:bg-[#1D1F2D]/50 hover:text-white hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">article</span> Haber Detay
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-[#1D1F2D] text-[#ADC6FF] rounded-r-full shadow-[4px_0_0_0_#ADC6FF] translate-x-1" href="#">
+<span class="material-symbols-outlined">dashboard_customize</span> İlan Yönetimi
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#94A3B8] hover:bg-[#1D1F2D]/50 hover:text-white hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">shopping_cart_checkout</span> Sipariş Takibi
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#94A3B8] hover:bg-[#1D1F2D]/50 hover:text-white hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">payments</span> Bakiye İşlemleri
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#94A3B8] hover:bg-[#1D1F2D]/50 hover:text-white hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">settings</span> Ayarlar
+                </a>
+</nav>
+<div class="mt-auto px-6 pb-6">
+<button class="w-full py-3 bg-primary text-on-primary font-bold rounded-xl hover:scale-105 active:scale-95 transition-all">
+                    İlan Ver
+                </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 p-6 lg:p-10 bg-surface-container-lowest">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+<div>
+<h1 class="text-4xl font-extrabold text-on-surface tracking-tight mb-2">İlan Yönetimi</h1>
+<p class="text-on-surface-variant max-w-lg">Yayındaki tüm ilanlarınızı kontrol edin, yeni ilanlar ekleyin veya satış performansınızı analiz edin.</p>
+</div>
+<div class="flex gap-4">
+<div class="bg-surface-container-high p-4 rounded-xl flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant uppercase tracking-wider">Toplam Satış</p>
+<p class="text-xl font-bold text-on-surface">₺14.250,00</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Tabs Control -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+<button class="p-6 rounded-xl bg-surface-container border-b-4 border-primary text-left transition-all hover:bg-surface-container-high group">
+<span class="material-symbols-outlined text-primary mb-4 block group-hover:scale-110 transition-transform">check_circle</span>
+<h3 class="text-on-surface font-bold">Yayındakiler</h3>
+<p class="text-sm text-on-surface-variant">12 Aktif İlan</p>
+</button>
+<button class="p-6 rounded-xl bg-surface-container text-left transition-all hover:bg-surface-container-high group">
+<span class="material-symbols-outlined text-secondary mb-4 block group-hover:scale-110 transition-transform">pending</span>
+<h3 class="text-on-surface font-bold">Onay Bekleyen</h3>
+<p class="text-sm text-on-surface-variant">3 İlan İncelemede</p>
+</button>
+<button class="p-6 rounded-xl bg-surface-container text-left transition-all hover:bg-surface-container-high group">
+<span class="material-symbols-outlined text-outline mb-4 block group-hover:scale-110 transition-transform">archive</span>
+<h3 class="text-on-surface font-bold">Arşivlenmiş</h3>
+<p class="text-sm text-on-surface-variant">45 Eski İlan</p>
+</button>
+<button class="p-6 rounded-xl bg-surface-container-high/50 border-2 border-dashed border-outline-variant flex flex-col items-center justify-center text-center transition-all hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-outline mb-2">add_box</span>
+<h3 class="text-on-surface font-bold">Hızlı İlan</h3>
+</button>
+</div>
+<!-- Listings Container -->
+<div class="bg-surface-container rounded-xl overflow-hidden">
+<div class="p-6 border-b border-surface-container-highest flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="text-on-surface font-bold">Yayındaki İlanlar</span>
+<div class="flex items-center bg-surface-container-lowest rounded-full px-3 py-1 gap-2">
+<span class="material-symbols-outlined text-sm text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm text-on-surface-variant placeholder:text-outline w-48" placeholder="İlanlarda ara..." type="text"/>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg bg-surface-container-highest text-on-surface">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Listings Table/List -->
+<div class="flex flex-col divide-y divide-surface-container-highest">
+<!-- Item 1 -->
+<div class="p-6 flex flex-col lg:flex-row lg:items-center gap-6 hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-4 flex-1">
+<img alt="Valorant Hesap" class="w-20 h-20 rounded-xl object-cover" data-alt="high-quality cinematic wallpaper of Valorant character Jett in a cool blue and white environment with particle effects" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvvbt15ele4SpaGYBGXehLn4Fgbhf4ecP7xBlFSNioHIxVy6KjSW1J8x9KrQFBn9RWTxXx68t94-hoHQQcUI-3E2z7J-aboQ8rQyx3jiP4BgPel0KRjbFjGd_SXli8DnfWIWu8miSl9sTfnqBYaxUtzxIHXYTw_4t7tA1YfTxhhhDtmVgTLtDPf4g1RMN-y6Wf3WdI_TExy5xi5IAm98ZEPt58RdA1aHUOW3RBo7DVULdmq8Z2x7384otLKZNng0QCJr4eJz5JoQ"/>
+<div>
+<h4 class="text-on-surface font-bold text-lg">Valorant | Immortal 3 | Bıçaklı Full Skin</h4>
+<div class="flex gap-2 mt-2">
+<span class="bg-secondary-container text-on-secondary-container text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Level 124</span>
+<span class="bg-tertiary-container text-on-tertiary-container text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Rank: Immortal</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col lg:items-center min-w-[120px]">
+<span class="text-xs text-on-surface-variant mb-1 uppercase tracking-tighter">Fiyat</span>
+<span class="text-2xl font-black text-secondary">₺3.450</span>
+</div>
+<div class="flex flex-col lg:items-center min-w-[100px]">
+<span class="text-xs text-on-surface-variant mb-1 uppercase tracking-tighter">Durum</span>
+<span class="flex items-center gap-1.5 text-secondary font-bold">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Yayında
+                            </span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-4 py-2 bg-surface-container-highest text-on-surface text-sm font-bold rounded-lg hover:bg-primary hover:text-on-primary transition-all">Düzenle</button>
+<button class="px-4 py-2 bg-primary-container text-on-primary-container text-sm font-bold rounded-lg hover:scale-105 transition-all">Öne Çıkar</button>
+<button class="p-2 text-error hover:bg-error-container/20 rounded-lg transition-all">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-6 flex flex-col lg:flex-row lg:items-center gap-6 hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-4 flex-1">
+<img alt="LoL Account" class="w-20 h-20 rounded-xl object-cover" data-alt="League of Legends splash art of a legendary skin with vibrant purple and gold magic effects, high fantasy style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF1Z03Fd3fS1WbmmuK6ix9y7XMqe_vc7V9eEURLPkaG0TTC9yolxsEGrYusNlWaPWHH_ZUhKzXd-ps4fQHasNbgbrCsorVbs3FearFCKStI5Tr34fBz8XcfjR3tKHnaoGqNZsmjYPfp2HTqCZBccmxnicaLb5jG-64Rec2z5zHFaJKYwvorl2HqwBRDrs6vkzekOstsR2q37MW40dpR5farNoBDMB_OkSVpJELBuj267MNDmuGzCR8TvLAVRUFDQRskaspqL4d3A"/>
+<div>
+<h4 class="text-on-surface font-bold text-lg">League of Legends | 340 Skin | Tüm Şampiyonlar</h4>
+<div class="flex gap-2 mt-2">
+<span class="bg-secondary-container text-on-secondary-container text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Level 450</span>
+<span class="bg-tertiary-container text-on-tertiary-container text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">340 Skin</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col lg:items-center min-w-[120px]">
+<span class="text-xs text-on-surface-variant mb-1 uppercase tracking-tighter">Fiyat</span>
+<span class="text-2xl font-black text-secondary">₺1.200</span>
+</div>
+<div class="flex flex-col lg:items-center min-w-[100px]">
+<span class="text-xs text-on-surface-variant mb-1 uppercase tracking-tighter">Durum</span>
+<span class="flex items-center gap-1.5 text-primary font-bold">
+<span class="w-2 h-2 rounded-full bg-primary"></span> Onayda
+                            </span>
+</div>
+<div class="flex items-center gap-2 opacity-50 pointer-events-none">
+<button class="px-4 py-2 bg-surface-container-highest text-on-surface text-sm font-bold rounded-lg">Düzenle</button>
+<button class="px-4 py-2 bg-primary-container text-on-primary-container text-sm font-bold rounded-lg">Öne Çıkar</button>
+<button class="p-2 text-error">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="p-6 flex flex-col lg:flex-row lg:items-center gap-6 hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-4 flex-1">
+<img alt="Steam Wallet" class="w-20 h-20 rounded-xl object-cover grayscale opacity-60" data-alt="Steam digital wallet card design with glossy finish and glowing logo on a dark technical background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD4unVufr7yFhlmj2ZT0ceY1DBbksK6gJZIDVhP5nWeLWeM1effO4uDT7WlY8HOJNRTJSi8ax97ZkDodKEJNBmieGN41n5r3PAN399odmhRNx5wTBhmb5sOl4_W4Nd1DhXFSgbNKaHX-jDN3VET37g_xBn0SEoQ0m7XCWc9e7ZdaAj8JoTbcyDjKY2OaPTZqucfKa2NCutBOHQZP2L4Ovk2fLIYMM43JKexcByC4CV9OPv-Esnh1NgbwHNFcr5nnLot7vqQv3oZA"/>
+<div>
+<h4 class="text-on-surface font-bold text-lg text-outline">100 TL Steam Cüzdan Kodu - %20 İndirimli</h4>
+<div class="flex gap-2 mt-2">
+<span class="bg-surface-container-highest text-outline text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Dijital Kod</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col lg:items-center min-w-[120px]">
+<span class="text-xs text-on-surface-variant mb-1 uppercase tracking-tighter">Fiyat</span>
+<span class="text-2xl font-black text-outline">₺80</span>
+</div>
+<div class="flex flex-col lg:items-center min-w-[100px]">
+<span class="text-xs text-on-surface-variant mb-1 uppercase tracking-tighter">Durum</span>
+<span class="flex items-center gap-1.5 text-outline font-bold">
+<span class="w-2 h-2 rounded-full bg-outline"></span> Pasif
+                            </span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-4 py-2 bg-surface-container-highest text-on-surface text-sm font-bold rounded-lg hover:bg-primary hover:text-on-primary transition-all">Aktifleştir</button>
+<button class="p-2 text-error hover:bg-error-container/20 rounded-lg transition-all">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full py-12 mt-auto bg-gradient-to-t from-[#101221] to-[#0B0D1B] flex flex-col items-center justify-center gap-6 border-t border-[#1D1F2D] font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest">
+<div class="text-lg font-bold text-[#ADC6FF]">İtemSatış</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-[#475569] hover:text-[#ADC6FF] hover:underline underline-offset-4 transition-opacity duration-300" href="#">Kullanım Koşulları</a>
+<a class="text-[#475569] hover:text-[#ADC6FF] hover:underline underline-offset-4 transition-opacity duration-300" href="#">Gizlilik Politikası</a>
+<a class="text-[#475569] hover:text-[#ADC6FF] hover:underline underline-offset-4 transition-opacity duration-300" href="#">İletişim</a>
+<a class="text-[#475569] hover:text-[#ADC6FF] hover:underline underline-offset-4 transition-opacity duration-300" href="#">Sıkça Sorulan Sorular</a>
+</div>
+<div class="text-[#9FD580] font-medium mt-4">© 2024 İtemSatış - Neon Nocturne Edition</div>
+</footer>
+</body></html>

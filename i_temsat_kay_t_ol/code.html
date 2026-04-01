@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kayıt Ol - İtemSatış</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary-container": "#00285d",
+                        "inverse-primary": "#005ac2",
+                        "surface-container-highest": "#323443",
+                        "tertiary-container": "#8d8fa9",
+                        "surface-bright": "#363848",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-surface": "#e1e1f6",
+                        "error-container": "#93000a",
+                        "outline": "#8c909f",
+                        "on-primary": "#002e6a",
+                        "inverse-on-surface": "#2d2f3f",
+                        "secondary-fixed": "#baf29a",
+                        "primary-container": "#4d8eff",
+                        "on-secondary-fixed-variant": "#22510a",
+                        "primary-fixed": "#d8e2ff",
+                        "tertiary": "#c4c4e0",
+                        "primary": "#adc6ff",
+                        "on-tertiary": "#2d2f45",
+                        "on-secondary": "#113800",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#43455c",
+                        "on-secondary-container": "#8ec370",
+                        "on-primary-fixed": "#001a42",
+                        "inverse-surface": "#e1e1f6",
+                        "on-tertiary-fixed": "#181a2f",
+                        "tertiary-fixed-dim": "#c4c4e0",
+                        "secondary": "#9fd580",
+                        "secondary-container": "#22510a",
+                        "on-background": "#e1e1f6",
+                        "secondary-fixed-dim": "#9fd580",
+                        "outline-variant": "#424754",
+                        "on-tertiary-container": "#26283e",
+                        "surface-variant": "#323443",
+                        "surface-container-lowest": "#0b0d1b",
+                        "surface-container-low": "#191b29",
+                        "surface-dim": "#101221",
+                        "surface-container-high": "#272938",
+                        "surface-container": "#1d1f2d",
+                        "on-surface-variant": "#c2c6d6",
+                        "surface-tint": "#adc6ff",
+                        "on-secondary-fixed": "#072100",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#004395",
+                        "background": "#101221",
+                        "surface": "#101221",
+                        "on-error-container": "#ffdad6"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #101221;
+        }
+        .glass-panel {
+            background: rgba(29, 31, 45, 0.7);
+            backdrop-filter: blur(12px);
+        }
+        .glow-input:focus {
+            box-shadow: 0 0 15px rgba(173, 198, 255, 0.15);
+        }
+    </style>
+</head>
+<body class="text-on-surface selection:bg-primary selection:text-on-primary-container">
+<!-- Top Navigation (Shared Component Baseline) -->
+<header class="bg-[#101221] font-['Plus_Jakarta_Sans'] antialiased full-width top-0 z-50 sticky">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-7xl mx-auto">
+<div class="text-xl font-bold tracking-tight text-[#ADC6FF]">
+                İtemSatış
+            </div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-slate-400 hover:text-[#ADC6FF] hover:scale-105 transition-all duration-300 ease-in-out" href="#">Pazar Yeri</a>
+<a class="text-slate-400 hover:text-[#ADC6FF] hover:scale-105 transition-all duration-300 ease-in-out" href="#">İlanlar</a>
+<a class="text-slate-400 hover:text-[#ADC6FF] hover:scale-105 transition-all duration-300 ease-in-out" href="#">Destek</a>
+</nav>
+<div class="flex gap-4 items-center">
+<a class="text-[#ADC6FF] font-semibold hover:scale-105 transition-all duration-300" href="#">Giriş Yap</a>
+<a class="bg-primary text-on-primary-container px-5 py-2 rounded-lg font-bold hover:brightness-110 transition-all" href="#">Kayıt Ol</a>
+</div>
+</div>
+</header>
+<main class="min-h-[calc(100vh-160px)] flex items-center justify-center py-12 px-6">
+<div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Left Side: Registration Form -->
+<div class="lg:col-span-7 bg-surface-container rounded-xl p-8 shadow-2xl relative overflow-hidden">
+<!-- Decorative Glow -->
+<div class="absolute -top-24 -left-24 w-64 h-64 bg-primary/10 blur-[100px] rounded-full"></div>
+<div class="relative z-10">
+<h1 class="text-3xl font-extrabold text-on-surface mb-2 tracking-tight">Yeni Hesap Oluştur</h1>
+<p class="text-on-surface-variant mb-8">Hemen katıl ve oyun dünyasının en aktif pazar yerinde yerini al.</p>
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface-variant ml-1">Ad Soyad</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-lg">person</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg py-3 pl-12 pr-4 text-on-surface placeholder:text-outline/50 glow-input ring-1 ring-outline-variant/30 focus:ring-primary/50 transition-all outline-none" placeholder="John Doe" type="text"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface-variant ml-1">E-posta</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-lg">mail</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg py-3 pl-12 pr-4 text-on-surface placeholder:text-outline/50 glow-input ring-1 ring-outline-variant/30 focus:ring-primary/50 transition-all outline-none" placeholder="ornek@mail.com" type="email"/>
+</div>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface-variant ml-1">Telefon Numarası</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-lg">smartphone</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg py-3 pl-12 pr-4 text-on-surface placeholder:text-outline/50 glow-input ring-1 ring-outline-variant/30 focus:ring-primary/50 transition-all outline-none" placeholder="+90 (5__) ___ __ __" type="tel"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface-variant ml-1">Şifre</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-lg">lock</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg py-3 pl-12 pr-4 text-on-surface placeholder:text-outline/50 glow-input ring-1 ring-outline-variant/30 focus:ring-primary/50 transition-all outline-none" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface-variant ml-1">Şifre Tekrar</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-lg">lock_reset</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg py-3 pl-12 pr-4 text-on-surface placeholder:text-outline/50 glow-input ring-1 ring-outline-variant/30 focus:ring-primary/50 transition-all outline-none" placeholder="••••••••" type="password"/>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-3 py-2">
+<input class="mt-1 w-5 h-5 rounded border-outline-variant bg-surface-container-lowest text-primary focus:ring-primary/50" id="terms" type="checkbox"/>
+<label class="text-sm text-on-surface-variant leading-relaxed" for="terms">
+<a class="text-primary hover:underline" href="#">Kullanıcı Sözleşmesi</a>'ni ve <a class="text-primary hover:underline" href="#">Gizlilik Politikası</a>'nı okudum, onaylıyorum.
+                            </label>
+</div>
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary-container font-bold py-4 rounded-lg text-lg hover:brightness-110 active:scale-[0.98] transition-all shadow-lg shadow-primary/10" type="submit">
+                            Kayıt İşlemini Tamamla
+                        </button>
+</form>
+<div class="relative my-10">
+<div class="absolute inset-0 flex items-center"><div class="w-full border-t border-outline-variant/30"></div></div>
+<div class="relative flex justify-center text-sm"><span class="px-4 bg-surface-container text-on-surface-variant font-medium uppercase tracking-widest">veya</span></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-3 bg-surface-container-high py-3 rounded-lg hover:bg-surface-bright transition-colors border border-outline-variant/20">
+<img alt="Google" class="w-5 h-5" data-alt="Official Google G color logo icon on transparent background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPgT3Lb7QsOmYw_auDW5P0kfTJWLsz9BiYQvVhKE3NQOojtSzf1YOarQzxhZHX2oMIrSpwZwVWaeH_ezQLijAX_pZ7yNgRRWmnWKUzt9VOXB3Cqoi6PVirS-ofzQZoLf9Ym1tciKx9BYsY_GxLPGyWaT7GTOmM1EiWgvZPoOU3ujSZqJJMhGwQeuUdvPypG38wCqY4KCFW7Bu9AsFoq9nH0C6CMam6OngwQSkQVLVvBZsk6sgCHE-vF0VdLCCQjP98NbLXks7XLQ"/>
+<span class="font-semibold text-sm">Google ile Kaydol</span>
+</button>
+<button class="flex items-center justify-center gap-3 bg-[#5865F2] text-white py-3 rounded-lg hover:brightness-110 transition-all">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495a18.2736 18.2736 0 00-5.4877 0 11.7496 11.7496 0 00-.6176-1.2495.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0951 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0951 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"></path></svg>
+<span class="font-semibold text-sm text-white">Discord ile Kaydol</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right Side: Benefits / Advantages -->
+<div class="lg:col-span-5 space-y-8 pt-4">
+<h2 class="text-2xl font-bold text-on-surface tracking-tight">Neden Üye Olmalıyım?</h2>
+<div class="grid grid-cols-1 gap-6">
+<!-- Advantage Card 1 -->
+<div class="group bg-surface-container-low p-6 rounded-xl border border-transparent hover:border-secondary/20 transition-all">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-on-surface mb-1">Güvenli Ticaret</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Havuz sistemi ile paranız ve ürününüz her zaman güvence altında. Onaylamadan ödeme satıcıya geçmez.</p>
+</div>
+</div>
+</div>
+<!-- Advantage Card 2 -->
+<div class="group bg-surface-container-low p-6 rounded-xl border border-transparent hover:border-primary/20 transition-all">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">support_agent</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-on-surface mb-1">7/24 Canlı Destek</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Bir sorun mu yaşadınız? Uzman destek ekibimiz günün her saati bir tık uzağınızda.</p>
+</div>
+</div>
+</div>
+<!-- Advantage Card 3 -->
+<div class="group bg-surface-container-low p-6 rounded-xl border border-transparent hover:border-tertiary/20 transition-all">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg bg-tertiary/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-on-surface mb-1">Hızlı Para Çekme</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Satışlarınızdan kazandığınız bakiyeyi mesai saatleri içinde dakikalar içinde hesabınıza çekin.</p>
+</div>
+</div>
+</div>
+<!-- Promo Banner -->
+<div class="relative rounded-xl overflow-hidden aspect-[16/7] shadow-xl">
+<img alt="Oyun Dünyası" class="absolute inset-0 w-full h-full object-cover" data-alt="Cinematic shot of a high-end gaming setup with RGB lighting, glowing keyboard and dual monitors in a dark room with neon blue accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbtrgqWGqja1OoOBRp0DU_gj3DoQGvY33b5n8sPFTrA94xaSdyq-sXLuTqHYl-tYlNMdZegL_8LKHUlCGFc6GZ8xbbMI4bjZo93SWYyh9p3ey2WuIsL7wOpcvm_KFC0Ywco5KmSfI8kljK3nQWzVDNt8VUouNDZwXDvcZSdnOolgVS0IOKXH_StWAGeSKqbrO5cp2UrNGElSFQiwtyLVnuMUy7AQSa0AjDgsDcOthgYKAb5KW5JNQNfMvExEs9tFo-EiuAhhXVLQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-surface-dim/40 to-transparent flex items-end p-6">
+<div class="text-white">
+<p class="text-secondary font-bold text-xs uppercase tracking-widest mb-1">Yeni Sezon</p>
+<h4 class="text-xl font-bold leading-tight">Milyonlarca oyuncu arasına katılın.</h4>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer (Shared Component Baseline) -->
+<footer class="bg-[#0B0D1B] border-t border-[#1D1F2D] font-['Plus_Jakarta_Sans'] text-sm">
+<div class="w-full py-8 px-6 flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto">
+<p class="text-slate-500 mb-4 md:mb-0">© 2024 İtemSatış. Tüm hakları saklıdır.</p>
+<div class="flex gap-8">
+<a class="text-slate-500 hover:text-[#ADC6FF] transition-colors" href="#">Kullanım Koşulları</a>
+<a class="text-slate-500 hover:text-[#ADC6FF] transition-colors" href="#">Gizlilik Politikası</a>
+<a class="text-slate-500 hover:text-[#ADC6FF] transition-colors" href="#">İletişim</a>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed-variant": "#004395",
+              "on-error-container": "#ffdad6",
+              "inverse-on-surface": "#2d2f3f",
+              "primary-fixed-dim": "#adc6ff",
+              "primary-container": "#4d8eff",
+              "outline-variant": "#424754",
+              "on-secondary-fixed-variant": "#22510a",
+              "on-tertiary-fixed-variant": "#43455c",
+              "secondary-fixed-dim": "#9fd580",
+              "on-error": "#690005",
+              "on-surface-variant": "#c2c6d6",
+              "surface-bright": "#363848",
+              "on-secondary-container": "#8ec370",
+              "surface-container-lowest": "#0b0d1b",
+              "on-primary": "#002e6a",
+              "surface": "#101221",
+              "on-primary-container": "#00285d",
+              "on-tertiary-container": "#26283e",
+              "outline": "#8c909f",
+              "on-secondary-fixed": "#072100",
+              "tertiary": "#c4c4e0",
+              "primary": "#adc6ff",
+              "inverse-surface": "#e1e1f6",
+              "on-tertiary": "#2d2f45",
+              "surface-container": "#1d1f2d",
+              "surface-dim": "#101221",
+              "secondary": "#9fd580",
+              "tertiary-fixed": "#e0e0fd",
+              "tertiary-container": "#8d8fa9",
+              "on-surface": "#e1e1f6",
+              "surface-tint": "#adc6ff",
+              "inverse-primary": "#005ac2",
+              "on-tertiary-fixed": "#181a2f",
+              "on-background": "#e1e1f6",
+              "on-primary-fixed": "#001a42",
+              "error": "#ffb4ab",
+              "surface-container-high": "#272938",
+              "on-secondary": "#113800",
+              "error-container": "#93000a",
+              "surface-container-highest": "#323443",
+              "secondary-fixed": "#baf29a",
+              "background": "#101221",
+              "surface-variant": "#323443",
+              "secondary-container": "#22510a",
+              "tertiary-fixed-dim": "#c4c4e0",
+              "surface-container-low": "#191b29",
+              "primary-fixed": "#d8e2ff"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #101221; color: #e1e1f6; }
+      .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<header class="w-full sticky top-0 z-50 bg-[#101221] shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+<nav class="flex justify-between items-center px-8 h-20 w-full max-w-screen-2xl mx-auto font-plus-jakarta-sans tracking-tight">
+<div class="text-2xl font-black text-[#ADC6FF] tracking-tighter cursor-pointer">İtemSatış v3</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-slate-400 hover:text-white transition-colors" href="#">Haberler</a>
+<a class="text-slate-400 hover:text-white transition-colors" href="#">Mağaza</a>
+<a class="text-slate-400 hover:text-white transition-colors" href="#">Destek</a>
+<a class="text-slate-400 hover:text-white transition-colors" href="#">İlanlar</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex gap-2">
+<button class="p-2 text-slate-400 hover:bg-[#272938] hover:scale-[1.02] transition-all rounded-lg active:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-400 hover:bg-[#272938] hover:scale-[1.02] transition-all rounded-lg active:scale-95 duration-200">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
+<button class="px-6 py-2 rounded-lg font-bold text-[#ADC6FF] hover:bg-[#272938] transition-all active:scale-95 duration-200">Giriş Yap</button>
+<button class="px-6 py-2 rounded-lg font-bold bg-primary text-on-primary hover:bg-primary-container transition-all active:scale-95 duration-200">Kayıt Ol</button>
+</div>
+</nav>
+</header>
+<div class="flex max-w-screen-2xl mx-auto min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col h-full w-72 border-r border-[#1D1F2D] p-6 gap-2 bg-[#0B0D1B]">
+<div class="mb-8 px-4">
+<h2 class="text-lg font-bold text-white">Hesap Paneli</h2>
+<p class="text-xs text-slate-500">Güvenli İşlem Merkezi</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-slate-400 px-4 py-3 hover:bg-[#1D1F2D]/50 rounded-lg hover:translate-x-1 transition-transform font-plus-jakarta-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">person</span>
+                    Hesabım
+                </a>
+<a class="flex items-center gap-3 bg-[#1D1F2D] text-[#9FD580] rounded-lg px-4 py-3 font-plus-jakarta-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">shield</span>
+                    Güvenlik Ayarları
+                </a>
+<a class="flex items-center gap-3 text-slate-400 px-4 py-3 hover:bg-[#1D1F2D]/50 rounded-lg hover:translate-x-1 transition-transform font-plus-jakarta-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">local_activity</span>
+                    Kuponlarım
+                </a>
+<a class="flex items-center gap-3 text-slate-400 px-4 py-3 hover:bg-[#1D1F2D]/50 rounded-lg hover:translate-x-1 transition-transform font-plus-jakarta-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+                    Siparişlerim
+                </a>
+<a class="flex items-center gap-3 text-slate-400 px-4 py-3 hover:bg-[#1D1F2D]/50 rounded-lg hover:translate-x-1 transition-transform font-plus-jakarta-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined">business</span>
+                    Kurumsal
+                </a>
+</nav>
+<div class="mt-8 px-4">
+<button class="w-full py-3 bg-secondary-container text-secondary font-bold rounded-xl hover:opacity-90 active:opacity-80 transition-all">Bakiye Yükle</button>
+</div>
+<div class="mt-auto border-t border-[#1D1F2D] pt-4">
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+                    Çıkış Yap
+                </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-4 md:p-10 bg-surface">
+<div class="max-w-5xl mx-auto space-y-10">
+<!-- Page Header & Security Meter -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-primary font-semibold tracking-wider text-xs uppercase">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+                            Hesap Güvenliği
+                        </div>
+<h1 class="text-4xl font-extrabold tracking-tight text-on-surface">Güvenlik ve 2FA Yapılandırma</h1>
+<p class="text-on-surface-variant max-w-md">Hesabınızı yetkisiz erişimlere karşı korumak için iki faktörlü doğrulamayı aktif edin.</p>
+</div>
+<!-- Security Score Widget -->
+<div class="bg-surface-container rounded-2xl p-6 flex items-center gap-6 border border-white/5">
+<div class="relative w-16 h-16">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-high" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-secondary" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="176" stroke-dashoffset="44" stroke-width="6"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center font-bold text-sm">75%</div>
+</div>
+<div>
+<div class="text-sm font-semibold text-secondary">Yüksek Güvenlik</div>
+<div class="text-xs text-on-surface-variant">1 adım daha gerekiyor</div>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout for Security Modules -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- 2FA Authenticator Section -->
+<div class="md:col-span-2 bg-surface-container-high rounded-3xl p-8 flex flex-col md:flex-row gap-8 relative overflow-hidden group">
+<div class="flex-1 space-y-6 relative z-10">
+<div class="w-12 h-12 bg-primary-container/20 rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">vibration</span>
+</div>
+<div class="space-y-2">
+<h3 class="text-xl font-bold">Google Authenticator</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Uygulama tabanlı tek seferlik şifre üretici. İnternet bağlantısı olmasa bile çalışır ve en güvenli yöntemdir.</p>
+</div>
+<div class="pt-4 flex items-center gap-4">
+<button class="px-8 py-3 bg-primary text-on-primary font-bold rounded-xl hover:scale-[1.02] active:scale-95 transition-all">Aktif Et</button>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+                                    Pasif
+                                </div>
+</div>
+</div>
+<!-- QR Code Representation -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl flex flex-col items-center justify-center gap-4 border border-white/5 aspect-square max-w-[200px] mx-auto group-hover:shadow-[0_0_30px_rgba(173,198,255,0.1)] transition-all">
+<div class="relative">
+<div class="w-32 h-32 bg-white/10 rounded-lg flex items-center justify-center border-2 border-dashed border-white/20">
+<span class="material-symbols-outlined text-4xl opacity-20">qr_code_2</span>
+</div>
+<div class="absolute inset-0 flex items-center justify-center bg-surface-container-lowest/80 backdrop-blur-sm rounded-lg">
+<span class="material-symbols-outlined text-primary">lock</span>
+</div>
+</div>
+<p class="text-[10px] text-center text-on-surface-variant uppercase tracking-widest font-bold">QR Kodunu Taratın</p>
+</div>
+<!-- Decorative background element -->
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-primary/5 rounded-full blur-3xl"></div>
+</div>
+<!-- Side Stats / Tips -->
+<div class="bg-surface-container p-8 rounded-3xl space-y-8 flex flex-col border border-white/5">
+<div class="space-y-4">
+<h4 class="font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">verified</span>
+                                Güvenlik Tavsiyesi
+                            </h4>
+<p class="text-sm text-on-surface-variant">Google Authenticator kurulumundan sonra size verilen 16 haneli kurtarma kodunu güvenli bir yerde saklamayı unutmayın.</p>
+</div>
+<div class="mt-auto p-4 bg-surface-container-high rounded-2xl">
+<div class="text-xs text-on-surface-variant mb-1">Son Giriş İşlemi</div>
+<div class="font-mono text-sm text-primary">192.168.1.1 — İstanbul</div>
+</div>
+</div>
+<!-- SMS Verification -->
+<div class="bg-surface-container rounded-3xl p-8 border border-white/5 hover:bg-surface-container-high transition-colors group">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-secondary-container/20 rounded-xl flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-2xl">sms</span>
+</div>
+<span class="px-3 py-1 bg-secondary/10 text-secondary text-[10px] font-bold rounded-full uppercase tracking-widest">Aktif</span>
+</div>
+<h3 class="text-lg font-bold mb-2">SMS Doğrulama</h3>
+<p class="text-sm text-on-surface-variant mb-8 line-clamp-2">Giriş yaparken kayıtlı telefon numaranıza 6 haneli kod gönderilir.</p>
+<div class="flex items-center justify-between">
+<span class="text-xs font-mono text-on-surface-variant">05** *** 44</span>
+<button class="text-primary text-sm font-bold hover:underline">Düzenle</button>
+</div>
+</div>
+<!-- Email Verification -->
+<div class="bg-surface-container rounded-3xl p-8 border border-white/5 hover:bg-surface-container-high transition-colors group">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-tertiary-container/20 rounded-xl flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-2xl">mail</span>
+</div>
+<span class="px-3 py-1 bg-secondary/10 text-secondary text-[10px] font-bold rounded-full uppercase tracking-widest">Aktif</span>
+</div>
+<h3 class="text-lg font-bold mb-2">E-posta Doğrulama</h3>
+<p class="text-sm text-on-surface-variant mb-8 line-clamp-2">Para çekme ve büyük işlemlerde e-posta onayı gerektirir.</p>
+<div class="flex items-center justify-between">
+<span class="text-xs font-mono text-on-surface-variant">u***@gmail.com</span>
+<button class="text-primary text-sm font-bold hover:underline">Düzenle</button>
+</div>
+</div>
+<!-- Login History / Extra Column -->
+<div class="bg-surface-container rounded-3xl p-8 border border-white/5 hover:bg-surface-container-high transition-colors group">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-on-surface-variant/10 rounded-xl flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-2xl">devices</span>
+</div>
+</div>
+<h3 class="text-lg font-bold mb-2">Oturum Yönetimi</h3>
+<p class="text-sm text-on-surface-variant mb-8">Aktif cihazlarınızı görüntüleyin ve uzaktan çıkış yapın.</p>
+<button class="w-full py-2 bg-surface-container-highest rounded-lg text-sm font-bold hover:text-white transition-colors">Cihazları Listele</button>
+</div>
+</div>
+<!-- Footer Alert -->
+<div class="bg-primary/5 rounded-3xl p-6 flex flex-col md:flex-row items-center gap-6 border border-primary/10">
+<span class="material-symbols-outlined text-3xl text-primary">info</span>
+<div class="text-center md:text-left">
+<div class="font-bold">Yardıma mı ihtiyacınız var?</div>
+<div class="text-sm text-on-surface-variant">Güvenlik ayarlarıyla ilgili bir sorun yaşıyorsanız canlı destek ekibimiz 7/24 yanınızda.</div>
+</div>
+<button class="md:ml-auto px-6 py-2 bg-primary-container/20 text-primary border border-primary/20 rounded-xl font-bold hover:bg-primary-container/30 transition-all">Destek Al</button>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full mt-auto border-t border-[#1D1F2D] bg-[#0B0D1B]">
+<div class="py-12 px-8 flex flex-col md:flex-row justify-between items-center max-w-screen-2xl mx-auto">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="text-blue-400 font-bold text-xl">İtemSatış</div>
+<p class="font-plus-jakarta-sans text-xs uppercase tracking-widest text-slate-500">© 2024 İtemSatış. Tüm hakları saklıdır.</p>
+</div>
+<div class="flex gap-8 mt-8 md:mt-0 font-plus-jakarta-sans text-xs uppercase tracking-widest">
+<a class="text-slate-500 hover:text-blue-300 hover:underline" href="#">Hakkımızda</a>
+<a class="text-slate-500 hover:text-blue-300 hover:underline" href="#">Kullanıcı Sözleşmesi</a>
+<a class="text-slate-500 hover:text-blue-300 hover:underline" href="#">KVKK</a>
+<a class="text-slate-500 hover:text-blue-300 hover:underline" href="#">İletişim</a>
+</div>
+</div>
+</footer>
+<!-- Mobile Navigation (Bottom) -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface-container border-t border-white/5 flex items-center justify-around px-4 z-50">
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-bold">Ana Sayfa</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">search</span>
+<span class="text-[10px] font-bold">Keşfet</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shield</span>
+<span class="text-[10px] font-bold">Güvenlik</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold">Profil</span>
+</button>
+</div>
+</body></html>

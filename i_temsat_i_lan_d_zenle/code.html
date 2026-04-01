@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>İtemSatış İlan Düzenle</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-container": "#4d8eff",
+              "on-tertiary-container": "#26283e",
+              "on-surface-variant": "#c2c6d6",
+              "on-background": "#e1e1f6",
+              "surface-dim": "#101221",
+              "secondary-fixed-dim": "#9fd580",
+              "on-secondary-container": "#8ec370",
+              "on-tertiary": "#2d2f45",
+              "surface-bright": "#363848",
+              "outline": "#8c909f",
+              "on-error-container": "#ffdad6",
+              "primary": "#adc6ff",
+              "inverse-surface": "#e1e1f6",
+              "surface-variant": "#323443",
+              "surface-tint": "#adc6ff",
+              "secondary": "#9fd580",
+              "on-surface": "#e1e1f6",
+              "surface-container-high": "#272938",
+              "outline-variant": "#424754",
+              "on-secondary-fixed-variant": "#22510a",
+              "tertiary-container": "#8d8fa9",
+              "inverse-primary": "#005ac2",
+              "secondary-container": "#22510a",
+              "on-primary": "#002e6a",
+              "secondary-fixed": "#baf29a",
+              "surface-container-low": "#191b29",
+              "on-secondary-fixed": "#072100",
+              "on-primary-fixed": "#001a42",
+              "on-error": "#690005",
+              "primary-fixed-dim": "#adc6ff",
+              "surface-container-highest": "#323443",
+              "error": "#ffb4ab",
+              "tertiary-fixed": "#e0e0fd",
+              "tertiary-fixed-dim": "#c4c4e0",
+              "tertiary": "#c4c4e0",
+              "surface": "#101221",
+              "primary-fixed": "#d8e2ff",
+              "inverse-on-surface": "#2d2f3f",
+              "surface-container-lowest": "#0b0d1b",
+              "background": "#101221",
+              "surface-container": "#1d1f2d",
+              "error-container": "#93000a",
+              "on-tertiary-fixed-variant": "#43455c",
+              "on-secondary": "#113800",
+              "on-primary-container": "#00285d",
+              "on-primary-fixed-variant": "#004395",
+              "on-tertiary-fixed": "#181a2f"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel { backdrop-filter: blur(12px); }
+        input:focus, textarea:focus, select:focus { outline: none !important; box-shadow: 0 0 0 2px #adc6ff !important; border-color: transparent !important; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0b0d1b; }
+        ::-webkit-scrollbar-thumb { background: #323443; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4d8eff; }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-900 flex flex-col py-6 border-r border-slate-800 z-50">
+<div class="px-6 mb-10">
+<h1 class="text-xl font-bold text-blue-400">Seller Studio</h1>
+<p class="text-xs text-slate-500 font-medium tracking-wide">Elite Merchant Status</p>
+</div>
+<nav class="flex-1 space-y-2 px-3">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-200 hover:bg-slate-800 rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-500/10 text-blue-400 border-r-4 border-blue-400 rounded-sm transition-all duration-300" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-medium text-sm">Active Listings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-200 hover:bg-slate-800 rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-medium text-sm">Sales History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-200 hover:bg-slate-800 rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-medium text-sm">Merchant Profile</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-200 hover:bg-slate-800 rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium text-sm">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-6 space-y-4">
+<button class="w-full py-3 px-4 bg-primary text-on-primary font-bold rounded-lg hover:scale-[1.02] active:scale-95 transition-all text-sm">
+                Promote Listing
+            </button>
+<div class="pt-4 border-t border-slate-800 space-y-2">
+<a class="flex items-center gap-3 text-slate-500 hover:text-blue-400 text-sm transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">help</span> Help Center
+                </a>
+<a class="flex items-center gap-3 text-slate-500 hover:text-error text-sm transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">logout</span> Logout
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 min-h-screen bg-surface-container-lowest pb-20">
+<!-- Top Navigation -->
+<header class="fixed top-0 right-0 left-64 bg-slate-950/80 backdrop-blur-md z-40 border-b border-slate-900 shadow-xl shadow-blue-900/10">
+<div class="flex justify-between items-center px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-black italic tracking-tighter text-blue-400">NeonNocturne</span>
+<div class="h-6 w-[1px] bg-slate-800 mx-2"></div>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-slate-400 hover:text-slate-100 transition-colors font-medium text-sm" href="#">Marketplace</a>
+<a class="text-slate-400 hover:text-slate-100 transition-colors font-medium text-sm" href="#">Categories</a>
+<a class="text-slate-400 hover:text-slate-100 transition-colors font-medium text-sm" href="#">Live Deals</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-400 hover:text-blue-400 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 bg-slate-900 px-3 py-1.5 rounded-full border border-slate-800 hover:border-blue-400/50 transition-all cursor-pointer">
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full object-cover" data-alt="Close up portrait of a professional gamer with stylized neon blue background lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5ISOYQWTu9WVy8nJiJFODEziUqzTwe4Q07U7F7jswTpEZ3-JFIBGrYVUJ3YVt4NWsYdwKFZ0rvyUCPmB54OBW6TMHD_B9N65Lq94WjJYfz_mhfrfqKWXT8OCl1jWsnYwqb9FNzhe6wONlWGZ1sF3CmxDzgco4W0NeTCa_i0UFryPVt6oE7XbqpSXzRAxVfzRAas9pBLH5yyWoF-rTwl4V92s53xsCcgPsokBr4gN5bUJQOk7WrDp54CHADASgDJqogrVuv53rLA"/>
+<span class="text-sm font-semibold text-on-surface">HyperionX</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="pt-24 px-10 max-w-5xl mx-auto">
+<div class="mb-10 flex items-center justify-between">
+<div>
+<h2 class="text-3xl font-extrabold text-on-surface tracking-tight mb-2">İlan Düzenle</h2>
+<p class="text-on-surface-variant">Mevcut ilanınızın detaylarını güncelleyerek daha fazla alıcıya ulaşın.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-2.5 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-variant transition-all font-semibold">İptal</button>
+<button class="px-6 py-2.5 rounded-lg bg-primary text-on-primary hover:scale-[1.02] transition-all font-bold shadow-lg shadow-primary/20">Değişiklikleri Kaydet</button>
+</div>
+</div>
+<!-- Editor Grid -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Left Column: Media & Visuals -->
+<div class="col-span-12 lg:col-span-5 space-y-6">
+<div class="bg-surface-container rounded-xl p-6 shadow-sm border border-outline-variant/10">
+<h3 class="text-sm font-bold uppercase tracking-widest text-primary mb-4">Görsel Yönetimi</h3>
+<div class="aspect-square rounded-lg bg-surface-container-lowest border-2 border-dashed border-outline-variant flex flex-col items-center justify-center gap-4 hover:border-primary transition-colors cursor-pointer group relative overflow-hidden">
+<img alt="Current Listing Image" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-20 transition-opacity" data-alt="High quality cinematic screenshot of a professional gaming character standing in a vibrant neon cyberpunk city street" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnmknYq742DKU_Du0V0nz7Zh878FBKkGk_p3vimq6aY3qCYZZylnK0OMLN-r7mJELVO4rphdIbaMcgyq09WcDC9KcNCtnZDWJDggT7_vcHgmjCIYA_o25e3-n77EMOhgosXmWBz4yQNG58IUdjB2OpvP0NeGi7yhWB1fiWpRzvwVlK6w_mzTPiEyKV2I11aANOZ0TbAA5SC2k7lFGv5QmRZsobtY2tXizhg3XDQ_hVfgFU0eei1I1rEjljIbwLseEiS1dpMjSeKg"/>
+<span class="material-symbols-outlined text-4xl text-outline group-hover:text-primary transition-colors">cloud_upload</span>
+<div class="text-center">
+<p class="text-on-surface font-semibold">Yeni Görsel Yükle</p>
+<p class="text-xs text-on-surface-variant px-8">PNG, JPG veya WEBP (Max 5MB). 16:9 oran önerilir.</p>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-3 mt-4">
+<div class="aspect-square rounded-lg bg-surface-container-high border border-primary/40 p-1 relative overflow-hidden group">
+<img alt="Thumbnail 1" class="w-full h-full object-cover rounded-md" data-alt="Macro shot of a high-end mechanical gaming keyboard with glowing RGB backlit keys in a dark room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcF4jBMQZvcjxEB80AHksdsNqvmWwbGdVzP6q28S53UClutKsz7DdI2learIJwrQqkljWqjYJG4SnuNdSo8DLRvTQxwTm8z2GWdtqxhn2J9N3gRzMzakucDvG9T0fPutheqR8DlQHvdoLoACj9hMtj8-c7O5K15UTrH8nMNrCgwvCXHSNUnPPfmpyIrhVc85KqYwTqItuqBFdm6g9sK_Udbc-IoGM-tDsLTpeXun62LZ-6mtOl2j-mU9Thi9oy8eNm0fW9Llx9oA"/>
+<div class="absolute inset-0 bg-primary/20 flex items-center justify-center opacity-100 group-hover:bg-primary/40 transition-all">
+<span class="material-symbols-outlined text-white text-xs">check_circle</span>
+</div>
+</div>
+<div class="aspect-square rounded-lg bg-surface-container-high border border-outline-variant hover:border-primary transition-colors cursor-pointer flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">add</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container rounded-xl p-6 shadow-sm border border-outline-variant/10">
+<h3 class="text-sm font-bold uppercase tracking-widest text-secondary mb-4">Pazar İstatistikleri</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center p-3 bg-surface-container-low rounded-lg">
+<span class="text-sm text-on-surface-variant">Görüntülenme</span>
+<span class="font-bold text-on-surface">1,248</span>
+</div>
+<div class="flex justify-between items-center p-3 bg-surface-container-low rounded-lg">
+<span class="text-sm text-on-surface-variant">Favoriye Ekleme</span>
+<span class="font-bold text-secondary">42</span>
+</div>
+<div class="flex justify-between items-center p-3 bg-surface-container-low rounded-lg">
+<span class="text-sm text-on-surface-variant">Ortalama Fiyat</span>
+<span class="font-bold text-on-surface">₺850.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Form Details -->
+<div class="col-span-12 lg:col-span-7 space-y-6">
+<div class="bg-surface-container rounded-xl p-8 shadow-sm border border-outline-variant/10">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Title -->
+<div class="col-span-2">
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2">İlan Başlığı</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg py-3 px-4 text-on-surface placeholder:text-outline/50 transition-all font-medium" type="text" value="VALORANT - Immortal 3 Rank | Tüm Ajanlar Açık | Yağmacı Set"/>
+</div>
+<!-- Category / Rank -->
+<div class="col-span-1">
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2">Mevcut Rank</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-lowest border-none rounded-lg py-3 px-4 text-on-surface transition-all font-medium pr-10 cursor-pointer">
+<option>Demir</option>
+<option>Bronz</option>
+<option>Gümüş</option>
+<option>Altın</option>
+<option>Platin</option>
+<option>Elmas</option>
+<option>Yücelik</option>
+<option selected="">Ölümsüzlük</option>
+<option>Radyant</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
+</div>
+</div>
+<!-- Level -->
+<div class="col-span-1">
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2">Hesap Seviyesi</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg py-3 px-4 text-on-surface transition-all font-medium" type="number" value="245"/>
+</div>
+<!-- Price -->
+<div class="col-span-2">
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2">Satış Fiyatı (₺)</label>
+<div class="relative group">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-primary font-bold">₺</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg py-3 pl-10 pr-4 text-on-surface font-bold text-xl group-hover:text-primary transition-colors" type="text" value="1.450,00"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 flex gap-1">
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded text-[10px] font-bold uppercase">En İyi Fiyat</span>
+</div>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-2 italic">Kesinti sonrası elinize geçecek tutar: ₺1.377,50 (Pazar komisyonu %5)</p>
+</div>
+<!-- Description -->
+<div class="col-span-2">
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2">İlan Açıklaması</label>
+<textarea class="w-full bg-surface-container-lowest border-none rounded-lg py-3 px-4 text-on-surface placeholder:text-outline/50 transition-all font-medium leading-relaxed resize-none" rows="6">Hesap tamamen şahsıma aittir. İlk e-postası ile birlikte teslim edilecektir.
+                                          
+İçerisinde Yağmacı Vandal, Asil Phantom, Ejder Ateşi Operatör ve 12 adet Battle Pass bıçağı bulunmaktadır. Rank Immortal 3 145 RR'dır. 
+
+Hızlı teslimat sağlanır, sorularınız için mesaj atabilirsiniz.</textarea>
+</div>
+<!-- Delivery Speed Toggle -->
+<div class="col-span-2 p-4 bg-surface-container-low rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">bolt</span>
+<div>
+<p class="text-sm font-bold text-on-surface">Anında Teslimat</p>
+<p class="text-xs text-on-surface-variant">Hesap bilgileri ödeme sonrası otomatik iletilir.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- Additional Details / Chips -->
+<div class="bg-surface-container rounded-xl p-8 shadow-sm border border-outline-variant/10">
+<h3 class="text-sm font-bold uppercase tracking-widest text-on-surface mb-6">Hesap Özellikleri (Çipler)</h3>
+<div class="flex flex-wrap gap-3">
+<div class="flex items-center gap-2 bg-secondary-container/20 px-3 py-1.5 rounded-full border border-secondary-container/30">
+<span class="material-symbols-outlined text-xs text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-xs font-bold text-on-secondary-container">E-Posta Onaylı</span>
+</div>
+<div class="flex items-center gap-2 bg-primary-container/20 px-3 py-1.5 rounded-full border border-primary-container/30 text-on-primary-container">
+<span class="text-xs font-bold">Tüm Ajanlar</span>
+</div>
+<div class="flex items-center gap-2 bg-tertiary-container/20 px-3 py-1.5 rounded-full border border-tertiary-container/30 text-on-tertiary-container">
+<span class="text-xs font-bold">First Mail</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-highest px-3 py-1.5 rounded-full border border-outline-variant/30 text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-xs">add</span>
+<span class="text-xs font-bold">Özellik Ekle</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Mobile Bottom Bar (Implicitly hidden on large) -->
+<div class="md:hidden fixed bottom-0 left-0 w-full bg-slate-900 px-6 py-4 flex justify-around items-center border-t border-slate-800 z-50">
+<a class="text-blue-400 flex flex-col items-center gap-1" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] uppercase font-bold tracking-tighter">Panel</span>
+</a>
+<a class="text-slate-500 flex flex-col items-center gap-1" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="text-[10px] uppercase font-bold tracking-tighter">İlan Ver</span>
+</a>
+<a class="text-slate-500 flex flex-col items-center gap-1" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-[10px] uppercase font-bold tracking-tighter">Siparişler</span>
+</a>
+<a class="text-slate-500 flex flex-col items-center gap-1" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] uppercase font-bold tracking-tighter">Profil</span>
+</a>
+</div>
+</main>
+<!-- Footer -->
+<footer class="ml-64 w-auto py-12 px-8 bg-slate-950 flex flex-col md:flex-row justify-between items-center border-t border-slate-900 relative z-10">
+<div class="flex flex-col gap-2 mb-6 md:mb-0">
+<span class="text-lg font-black text-blue-500 tracking-tight">Neon Nocturne</span>
+<p class="text-slate-600 font-plus-jakarta text-xs uppercase tracking-widest">© 2024 Neon Nocturne Marketplace. All Rights Reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-plus-jakarta text-xs uppercase tracking-widest text-slate-600 hover:text-blue-300 transition-colors" href="#">Terms of Service</a>
+<a class="font-plus-jakarta text-xs uppercase tracking-widest text-slate-600 hover:text-blue-300 transition-colors" href="#">Privacy Policy</a>
+<a class="font-plus-jakarta text-xs uppercase tracking-widest text-slate-600 hover:text-blue-300 transition-colors" href="#">Support</a>
+<a class="font-plus-jakarta text-xs uppercase tracking-widest text-slate-600 hover:text-blue-300 transition-colors" href="#">API Docs</a>
+</div>
+</footer>
+</body></html>

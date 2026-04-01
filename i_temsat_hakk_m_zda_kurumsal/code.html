@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>İtemSatış v3 | Kurumsal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed-variant": "#004395",
+              "on-error-container": "#ffdad6",
+              "inverse-on-surface": "#2d2f3f",
+              "primary-fixed-dim": "#adc6ff",
+              "primary-container": "#4d8eff",
+              "outline-variant": "#424754",
+              "on-secondary-fixed-variant": "#22510a",
+              "on-tertiary-fixed-variant": "#43455c",
+              "secondary-fixed-dim": "#9fd580",
+              "on-error": "#690005",
+              "on-surface-variant": "#c2c6d6",
+              "surface-bright": "#363848",
+              "on-secondary-container": "#8ec370",
+              "surface-container-lowest": "#0b0d1b",
+              "on-primary": "#002e6a",
+              "surface": "#101221",
+              "on-primary-container": "#00285d",
+              "on-tertiary-container": "#26283e",
+              "outline": "#8c909f",
+              "on-secondary-fixed": "#072100",
+              "tertiary": "#c4c4e0",
+              "primary": "#adc6ff",
+              "inverse-surface": "#e1e1f6",
+              "on-tertiary": "#2d2f45",
+              "surface-container": "#1d1f2d",
+              "surface-dim": "#101221",
+              "secondary": "#9fd580",
+              "tertiary-fixed": "#e0e0fd",
+              "tertiary-container": "#8d8fa9",
+              "on-surface": "#e1e1f6",
+              "surface-tint": "#adc6ff",
+              "inverse-primary": "#005ac2",
+              "on-tertiary-fixed": "#181a2f",
+              "on-background": "#e1e1f6",
+              "on-primary-fixed": "#001a42",
+              "error": "#ffb4ab",
+              "surface-container-high": "#272938",
+              "on-secondary": "#113800",
+              "error-container": "#93000a",
+              "surface-container-highest": "#323443",
+              "secondary-fixed": "#baf29a",
+              "background": "#101221",
+              "surface-variant": "#323443",
+              "secondary-container": "#22510a",
+              "tertiary-fixed-dim": "#c4c4e0",
+              "surface-container-low": "#191b29",
+              "primary-fixed": "#d8e2ff"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      body { font-family: 'Plus Jakarta Sans', sans-serif; }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        backdrop-filter: blur(12px);
+        background: rgba(29, 31, 45, 0.8);
+      }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary selection:text-on-primary">
+<!-- Top Navigation Shell -->
+<header class="w-full sticky top-0 z-50 bg-[#101221] shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+<div class="flex justify-between items-center px-8 h-20 w-full max-w-screen-2xl mx-auto font-plus-jakarta-sans tracking-tight">
+<div class="text-2xl font-black text-[#ADC6FF] tracking-tighter cursor-pointer">İtemSatış v3</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-slate-400 hover:text-white transition-colors" href="#">Haberler</a>
+<a class="text-slate-400 hover:text-white transition-colors" href="#">Mağaza</a>
+<a class="text-slate-400 hover:text-white transition-colors" href="#">Destek</a>
+<a class="text-slate-400 hover:text-white transition-colors" href="#">İlanlar</a>
+<a class="text-[#ADC6FF] border-b-2 border-[#ADC6FF] pb-1" href="#">Kurumsal</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="flex gap-2 mr-4">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-all">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-all">shopping_cart</span>
+</div>
+<button class="px-5 py-2 text-primary font-semibold hover:bg-[#272938] hover:scale-[1.02] transition-all active:scale-95 duration-200">Giriş Yap</button>
+<button class="px-5 py-2 bg-primary text-on-primary font-bold rounded-lg hover:scale-[1.02] transition-all active:scale-95 duration-200">Kayıt Ol</button>
+</div>
+</div>
+</header>
+<main class="flex min-h-screen">
+<!-- Sidebar Navigation Shell -->
+<aside class="h-full w-72 fixed left-0 border-r border-[#1D1F2D] bg-[#0B0D1B] hidden lg:flex flex-col p-6 gap-2">
+<div class="mb-8 px-4">
+<h2 class="text-white text-lg font-bold">Hesap Paneli</h2>
+<p class="text-slate-500 text-xs font-medium uppercase tracking-widest">Güvenli İşlem Merkezi</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-slate-400 px-4 py-3 hover:bg-[#1D1F2D]/50 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-plus-jakarta-sans text-sm font-medium">Hesabım</span>
+</a>
+<a class="flex items-center gap-3 text-slate-400 px-4 py-3 hover:bg-[#1D1F2D]/50 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">shield</span>
+<span class="font-plus-jakarta-sans text-sm font-medium">Güvenlik Ayarları</span>
+</a>
+<a class="flex items-center gap-3 text-slate-400 px-4 py-3 hover:bg-[#1D1F2D]/50 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">local_activity</span>
+<span class="font-plus-jakarta-sans text-sm font-medium">Kuponlarım</span>
+</a>
+<a class="flex items-center gap-3 text-slate-400 px-4 py-3 hover:bg-[#1D1F2D]/50 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-plus-jakarta-sans text-sm font-medium">Siparişlerim</span>
+</a>
+<a class="flex items-center gap-3 bg-[#1D1F2D] text-[#9FD580] rounded-lg px-4 py-3 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">business</span>
+<span class="font-plus-jakarta-sans text-sm font-medium">Kurumsal</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-4">
+<button class="w-full py-3 bg-secondary-container text-secondary font-bold rounded-xl hover:scale-[1.02] transition-all active:opacity-80">Bakiye Yükle</button>
+<a class="flex items-center gap-3 text-error px-4 py-3 hover:bg-error-container/20 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-plus-jakarta-sans text-sm font-medium">Çıkış Yap</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area (Editorial Layout) -->
+<div class="flex-1 lg:ml-72">
+<!-- Hero Section -->
+<section class="relative h-[819px] w-full overflow-hidden flex items-center justify-center">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-40" data-alt="cinematic shot of a high-tech gaming room with neon blue and purple ambient lighting and multiple screens in a dark setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaISTILXhOXl3LdFN_PLjp_4k3z6F2tePu8BNKRwehkQUZh-lnuE_YbHbRe9TX8e8jghAkXkiYx0WW5Ky8ztCq7UAbX0ogNbNRW5VlHnMOb4NxDwpm5JE_YVHq9wFMdYYtkbm_hW0bFNliIvJ63Cn6Vk32xO_3SvwPLVMudqOwJG5U46PWZJPMw0vXWR5dzEMy4O6SLUMIFNopZdTCudKzY5Fq2dThvEyStd5SvP5D5FgKuQS2LwjtxIOHL_uOfU4MYD2RVon3fw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/60 to-transparent"></div>
+</div>
+<div class="relative z-10 text-center px-6 max-w-4xl">
+<span class="text-secondary font-bold tracking-[0.3em] uppercase text-sm mb-4 block">Türkiye'nin Lideri</span>
+<h1 class="text-6xl md:text-8xl font-black text-on-surface tracking-tighter leading-tight mb-8">
+                        Türkiye'nin En Büyük <br/>
+<span class="text-primary italic">Oyuncu Pazarı</span>
+</h1>
+<p class="text-xl text-on-surface-variant max-w-2xl mx-auto font-medium leading-relaxed">
+                        Milyonlarca oyuncunun güvenle ticaret yaptığı, Türkiye'nin en köklü ve yenilikçi dijital oyun ürünleri platformuna hoş geldiniz.
+                    </p>
+</div>
+</section>
+<!-- Stats Bento Grid -->
+<section class="px-8 py-24 max-w-screen-2xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="md:col-span-2 p-10 bg-surface-container rounded-3xl flex flex-col justify-between group hover:bg-surface-container-high transition-all duration-500">
+<span class="material-symbols-outlined text-primary text-5xl mb-12">groups</span>
+<div>
+<h3 class="text-7xl font-black text-on-surface mb-2 tracking-tighter">2.4M+</h3>
+<p class="text-on-surface-variant text-lg font-medium">Aktif Kayıtlı Kullanıcı</p>
+</div>
+</div>
+<div class="p-10 bg-surface-container-low border border-outline-variant/10 rounded-3xl flex flex-col justify-between hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined text-secondary text-5xl mb-12">payments</span>
+<div>
+<h3 class="text-4xl font-black text-on-surface mb-2">15M+</h3>
+<p class="text-on-surface-variant font-medium">Başarılı İşlem</p>
+</div>
+</div>
+<div class="p-10 bg-[#ADC6FF] text-on-primary-container rounded-3xl flex flex-col justify-between">
+<span class="material-symbols-outlined text-5xl mb-12">verified_user</span>
+<div>
+<h3 class="text-4xl font-black mb-2">100%</h3>
+<p class="font-bold opacity-80 uppercase tracking-widest text-xs">Güvenlik Garantisi</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Content Split: Biz Kimiz & Vizyonumuz -->
+<section class="px-8 py-24 max-w-screen-2xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+<div class="space-y-8">
+<div class="space-y-4">
+<h2 class="text-4xl font-extrabold text-on-surface tracking-tight">Biz Kimiz?</h2>
+<div class="h-1 w-24 bg-primary rounded-full"></div>
+</div>
+<p class="text-lg text-on-surface-variant leading-relaxed">
+                        İtemSatış, 2012 yılında oyuncuların dijital varlıklarını güvenli bir ortamda takas edebilmeleri amacıyla kuruldu. Bugün, sadece bir pazar yeri değil, aynı zamanda oyun dünyasının nabzını tutan dev bir ekosistem haline geldik.
+                    </p>
+<p class="text-lg text-on-surface-variant leading-relaxed">
+                        Profesyonel kadromuz ve 7/24 kesintisiz desteğimizle, oyuncuların ihtiyaç duyduğu her türlü dijital ürünü (E-pin, Hesap, İtem, Skin) en uygun fiyatlarla ve anında teslimat garantisiyle sunuyoruz.
+                    </p>
+<div class="pt-6">
+<button class="flex items-center gap-4 text-primary font-bold group">
+                            Ekibimizle Tanışın 
+                            <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="relative">
+<div class="aspect-square bg-surface-container-high rounded-[3rem] overflow-hidden relative group">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="diverse team of young professionals working together in a modern tech office with industrial design elements" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACH7pU-krvaDaE4dHaJvnUcpIgto8F2hcRoLNHwwrBKqBV1Z-nFsXnNnXwohur4deUEzae5QadC9tS4mF9A23FhHQc84KQzJLclPzvkPBI9jxKzBfNjoBdyvjSesY9gX6KcF3RwwpLNEU9lpsSvOE6HUxJLJ0nnlswV6I0WXI4Cp8D7i7TrGjMfvf3Y3GrQzUgL0yAJRnDyG_4SgeZO6vHK8fDUAGcQRlNA4lWA5zJ6NbWDHRZ_qNdPUmZaVnEFxkZ3Cwm1WWNtQ"/>
+<div class="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
+</div>
+<div class="absolute -bottom-8 -left-8 glass-effect p-8 rounded-3xl max-w-xs shadow-2xl">
+<h4 class="font-bold text-secondary mb-2">Vizyonumuz</h4>
+<p class="text-sm text-on-surface-variant">Global oyun pazarında Türkiye'nin imzasını taşıyan en güvenilir ve en hızlı teknoloji platformu olmak.</p>
+</div>
+</div>
+</section>
+<!-- Why ItemSatis (Cards) -->
+<section class="bg-surface-container-lowest py-32 px-8">
+<div class="max-w-screen-2xl mx-auto">
+<div class="text-center mb-20 space-y-4">
+<h2 class="text-5xl font-black tracking-tighter">Neden İtemSatış?</h2>
+<p class="text-on-surface-variant max-w-xl mx-auto">Ticareti kolaylaştıran, güveni odağına alan teknolojik altyapımızla fark yaratıyoruz.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="p-12 bg-surface-container rounded-3xl hover:bg-surface-container-high transition-all group">
+<div class="w-16 h-16 bg-primary-container/20 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">bolt</span>
+</div>
+<h3 class="text-2xl font-bold mb-4">Anında Teslimat</h3>
+<p class="text-on-surface-variant">Otomatik teslimat sistemlerimizle satın aldığınız ürünler saniyeler içinde hesabınızda.</p>
+</div>
+<div class="p-12 bg-surface-container rounded-3xl hover:bg-surface-container-high transition-all group">
+<div class="w-16 h-16 bg-secondary-container/20 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary text-3xl">support_agent</span>
+</div>
+<h3 class="text-2xl font-bold mb-4">7/24 Canlı Destek</h3>
+<p class="text-on-surface-variant">Uzman destek ekibimiz her türlü sorununuzda sadece bir tık uzağınızda, her an yanınızda.</p>
+</div>
+<div class="p-12 bg-surface-container rounded-3xl hover:bg-surface-container-high transition-all group">
+<div class="w-16 h-16 bg-tertiary-container/20 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-tertiary text-3xl">lock</span>
+</div>
+<h3 class="text-2xl font-bold mb-4">Güvenli Ödeme</h3>
+<p class="text-on-surface-variant">Dünya standartlarında şifreleme ve 3D Secure altyapısı ile tüm işlemleriniz koruma altında.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Security & Logos -->
+<section class="py-24 px-8 max-w-screen-2xl mx-auto">
+<div class="flex flex-col md:flex-row items-center justify-between gap-12 opacity-60 hover:opacity-100 transition-opacity">
+<div class="flex flex-col gap-2">
+<p class="text-xs font-bold uppercase tracking-[0.4em] text-on-surface-variant">Resmi İş Ortakları &amp; Sertifikalar</p>
+</div>
+<div class="flex flex-wrap justify-center gap-16 items-center">
+<div class="text-2xl font-black text-on-surface-variant/40 tracking-tighter">PCI-DSS</div>
+<div class="text-2xl font-black text-on-surface-variant/40 tracking-tighter">SSL SECURE</div>
+<div class="text-2xl font-black text-on-surface-variant/40 tracking-tighter">TROY</div>
+<div class="text-2xl font-black text-on-surface-variant/40 tracking-tighter">VISA</div>
+<div class="text-2xl font-black text-on-surface-variant/40 tracking-tighter">MASTERCARD</div>
+</div>
+</div>
+</section>
+<!-- Footer Shell -->
+<footer class="w-full bg-[#0B0D1B] border-t border-[#1D1F2D] mt-auto">
+<div class="py-12 px-8 flex flex-col md:flex-row justify-between items-center max-w-screen-2xl mx-auto">
+<div class="mb-6 md:mb-0">
+<span class="text-blue-400 font-bold text-xl">İtemSatış</span>
+</div>
+<div class="flex gap-8 mb-8 md:mb-0">
+<a class="font-plus-jakarta-sans text-xs uppercase tracking-widest text-slate-500 hover:text-blue-300 transition-colors" href="#">Hakkımızda</a>
+<a class="font-plus-jakarta-sans text-xs uppercase tracking-widest text-slate-500 hover:text-blue-300 transition-colors" href="#">Kullanıcı Sözleşmesi</a>
+<a class="font-plus-jakarta-sans text-xs uppercase tracking-widest text-slate-500 hover:text-blue-300 transition-colors" href="#">KVKK</a>
+<a class="font-plus-jakarta-sans text-xs uppercase tracking-widest text-slate-500 hover:text-blue-300 transition-colors" href="#">İletişim</a>
+</div>
+<p class="text-slate-500 text-[10px] uppercase tracking-widest">
+                        © 2024 İtemSatış. Tüm hakları saklıdır.
+                    </p>
+</div>
+</footer>
+</div>
+</main>
+</body></html>

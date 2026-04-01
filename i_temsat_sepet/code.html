@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sepetim - GamingMarket</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-tint": "#adc6ff",
+              "on-surface": "#e1e1f6",
+              "tertiary-fixed": "#e0e0fd",
+              "tertiary-container": "#8d8fa9",
+              "on-primary-fixed": "#001a42",
+              "error": "#ffb4ab",
+              "on-tertiary-fixed": "#181a2f",
+              "on-background": "#e1e1f6",
+              "inverse-primary": "#005ac2",
+              "secondary-fixed": "#baf29a",
+              "surface-container-highest": "#323443",
+              "error-container": "#93000a",
+              "surface-container-high": "#272938",
+              "on-secondary": "#113800",
+              "surface-container-low": "#191b29",
+              "primary-fixed": "#d8e2ff",
+              "tertiary-fixed-dim": "#c4c4e0",
+              "secondary-container": "#22510a",
+              "surface-variant": "#323443",
+              "background": "#101221",
+              "on-tertiary-fixed-variant": "#43455c",
+              "on-secondary-fixed-variant": "#22510a",
+              "primary-fixed-dim": "#adc6ff",
+              "primary-container": "#4d8eff",
+              "outline-variant": "#424754",
+              "inverse-on-surface": "#2d2f3f",
+              "on-primary-fixed-variant": "#004395",
+              "on-error-container": "#ffdad6",
+              "surface-bright": "#363848",
+              "on-secondary-container": "#8ec370",
+              "on-surface-variant": "#c2c6d6",
+              "secondary-fixed-dim": "#9fd580",
+              "on-error": "#690005",
+              "outline": "#8c909f",
+              "on-secondary-fixed": "#072100",
+              "on-tertiary-container": "#26283e",
+              "on-primary-container": "#00285d",
+              "surface": "#101221",
+              "on-primary": "#002e6a",
+              "surface-container-lowest": "#0b0d1b",
+              "surface-dim": "#101221",
+              "secondary": "#9fd580",
+              "surface-container": "#1d1f2d",
+              "on-tertiary": "#2d2f45",
+              "primary": "#adc6ff",
+              "inverse-surface": "#e1e1f6",
+              "tertiary": "#c4c4e0"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel { background: rgba(29, 31, 45, 0.8); backdrop-filter: blur(12px); }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface min-h-screen">
+<!-- TopNavBar -->
+<nav class="w-full top-0 sticky z-50 bg-[#101221] shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+<div class="flex items-center justify-between px-6 py-4 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-bold tracking-tighter text-[#ADC6FF]">GamingMarket</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-slate-400 hover:text-slate-200 transition-all duration-300" href="#">Mağaza</a>
+<a class="text-slate-400 hover:text-slate-200 transition-all duration-300" href="#">İlanlar</a>
+<a class="text-slate-400 hover:text-slate-200 transition-all duration-300" href="#">Destek</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-400 hover:bg-white/5 transition-all duration-300 rounded-lg">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-[#ADC6FF] bg-[#ADC6FF]/10 rounded-lg transition-all duration-300 scale-105">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+</button>
+<div class="h-10 w-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img alt="Kullanıcı Profili" data-alt="profile picture of a young gamer with neon aesthetic lighting and stylized digital art look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYf4NNpRNjRmdoWqDE8Dv5tY5SDe59eaHtgFh-xpr-LDbOxMeZiPTzZpSIqNQZbxG_BDvphJ6tqeWYY4nloWTZ78Eg4NEACaAB-RG1xPC1-wokuI38RRCZYld4xcMZSmYSwYbohvB5uULynB3ewxMg0Q0S4N1PKZp1JtDSv25vegY729VyhxFmyuZlOZnncXruMfKhr1BSYdDj1e7SiY7c373QilV--1zxHO6stPFpB78eT_Rr4XU1KXgnYtL90E-zyfOnMnbDEg"/>
+</div>
+</div>
+</div>
+</nav>
+<main class="max-w-[1440px] mx-auto px-6 py-12">
+<header class="mb-10">
+<h1 class="text-4xl font-extrabold tracking-tight text-on-surface mb-2">Sepetim</h1>
+<p class="text-on-surface-variant">Ödeme adımından önceki son kontrolünü yap.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+<!-- Product List Area -->
+<div class="lg:col-span-8 space-y-6">
+<!-- Shopping Cart Item 1 -->
+<div class="group relative flex flex-col md:flex-row gap-6 p-6 bg-surface-container rounded-xl transition-all duration-300 hover:bg-surface-container-high shadow-inner">
+<div class="w-full md:w-48 h-32 rounded-xl overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="high-quality cinematic screenshot of an esports fantasy game character with glowing neon weapons in a dark arena" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKdABn7stvLgVPrO8F7ud8BU1Q8c-Rd3K-8J4utpox3QkqpRy3Jv8KpbiGTQAe1iJXEVUKzrjCVuE9mStY7WppIdHZHwf84BwcYFc_6iKp4fZwx9I7Brzy6r-bv1qAkkx5z5388AgVfFH8OVzdPqFjb7o8MsZAJqlo9HQFljV1R8Q96IPd5R9rWobmsEppfEXB8NkhazBeZobvjPy6m-gugQiRy1jnHJuP6lLK0LGzwVb4tSFoz-yNr4KlRqvC9ih52_1sAnePuQ"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-xl font-bold text-on-surface mb-1">Eternity Legend: Phantom Blade</h3>
+<div class="flex items-center gap-2 mb-3">
+<span class="bg-secondary-container text-on-secondary-container text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full font-bold">Item</span>
+<span class="text-on-surface-variant text-sm font-medium">Teslimat: Anında</span>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between mt-4">
+<div class="flex items-center bg-surface-container-highest rounded-lg p-1">
+<button class="w-8 h-8 flex items-center justify-center hover:bg-white/10 rounded transition-colors text-on-surface">
+<span class="material-symbols-outlined text-sm" data-icon="remove">remove</span>
+</button>
+<span class="px-4 font-bold text-on-surface">1</span>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-white/10 rounded transition-colors text-on-surface">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+<div class="text-right">
+<span class="block text-xs text-on-surface-variant/60 line-through">₺549,00</span>
+<span class="text-2xl font-extrabold text-primary">₺420,00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Shopping Cart Item 2 -->
+<div class="group relative flex flex-col md:flex-row gap-6 p-6 bg-surface-container rounded-xl transition-all duration-300 hover:bg-surface-container-high shadow-inner">
+<div class="w-full md:w-48 h-32 rounded-xl overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="digital vibrant illustration of a premium gaming currency pack with golden coins and glowing blue energy sparks" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFQm826fo8HFvXhBUmOx-z6gCHj9z_gk3MTev0oHa4ngNKYPZkxKV8vF2k1YdpAHx07aHoq4ElhrPGK6X3VrdJGiCX1UTHY9kXu6B4i5PEac0SSBcoVDno32wA-BTcrWzvB-lVKeRhAbsXCSeC535kB5o6z6vMfJdju06iLfgcLjxK_M_cvChzoVLnlMmkUHdFSg7MDvFnSC-aaxNz3dn4WGRbJEsUsVJJiMOsZDafsPtfARQWluf8fpe-stDyCHACf5KFg53lew"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-xl font-bold text-on-surface mb-1">Valorant 5300 VP - TR Bölge</h3>
+<div class="flex items-center gap-2 mb-3">
+<span class="bg-primary-container text-on-primary-container text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full font-bold">E-PIN</span>
+<span class="text-on-surface-variant text-sm font-medium">Stok: 50+</span>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between mt-4">
+<div class="flex items-center bg-surface-container-highest rounded-lg p-1">
+<button class="w-8 h-8 flex items-center justify-center hover:bg-white/10 rounded transition-colors text-on-surface">
+<span class="material-symbols-outlined text-sm" data-icon="remove">remove</span>
+</button>
+<span class="px-4 font-bold text-on-surface">2</span>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-white/10 rounded transition-colors text-on-surface">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+<div class="text-right">
+<span class="text-2xl font-extrabold text-primary">₺1.850,00</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center py-4 px-2">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-on-surface transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="delete_sweep">delete_sweep</span>
+<span class="font-medium">Sepeti Temizle</span>
+</button>
+<a class="text-primary hover:underline font-semibold flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="arrow_back">arrow_back</span>
+                        Alışverişe Devam Et
+                    </a>
+</div>
+</div>
+<!-- Summary Sidebar -->
+<div class="lg:col-span-4">
+<div class="sticky top-28 space-y-6">
+<!-- Order Summary -->
+<div class="bg-surface-container rounded-xl p-8 border-t border-white/5 shadow-2xl">
+<h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="payments">payments</span>
+                            Ödeme Özeti
+                        </h2>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between text-on-surface-variant">
+<span>Ürünler Toplamı</span>
+<span class="text-on-surface font-medium">₺2.399,00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>İndirim (PROMO20)</span>
+<span class="text-secondary font-medium">-₺129,00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Hizmet Bedeli</span>
+<span class="text-on-surface font-medium">₺0,00</span>
+</div>
+<div class="pt-4 border-t border-white/5 flex justify-between items-end">
+<span class="text-on-surface font-bold">Toplam Tutar</span>
+<div class="text-right">
+<span class="block text-[10px] text-on-surface-variant uppercase tracking-widest">KDV Dahil</span>
+<span class="text-3xl font-black text-primary tracking-tighter">₺2.270,00</span>
+</div>
+</div>
+</div>
+<!-- Coupon Code -->
+<div class="mb-8">
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">İndirim Kuponu</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest border-none rounded-lg py-3 px-4 focus:ring-2 focus:ring-primary/50 text-on-surface placeholder:text-slate-600" placeholder="KODUNU YAZ" type="text"/>
+<button class="absolute right-2 top-2 bottom-2 px-4 bg-surface-container-high text-primary font-bold rounded hover:bg-primary hover:text-on-primary transition-all duration-300">Uygula</button>
+</div>
+</div>
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary-container font-black py-4 rounded-lg flex items-center justify-center gap-3 transition-all duration-300 scale-100 hover:scale-[1.02] active:scale-95 shadow-lg shadow-primary/20">
+                            ÖDEME ADIMINA GEÇ
+                            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Trust Signals -->
+<div class="bg-surface-container-low rounded-xl p-6 flex items-center gap-4 border border-white/5">
+<div class="w-12 h-12 flex items-center justify-center bg-secondary/10 rounded-full text-secondary">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-on-surface">Güvenli Alışveriş</h4>
+<p class="text-xs text-on-surface-variant">Tüm ödemeleriniz 256-bit SSL ile korunmaktadır.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<div class="md:hidden">
+<nav class="fixed bottom-0 left-0 w-full h-16 flex justify-around items-center px-4 bg-[#101221]/90 backdrop-blur-md z-50 rounded-t-2xl shadow-[0_-10px_20px_rgba(0,0,0,0.4)] border-t border-white/5">
+<a class="flex flex-col items-center justify-center text-slate-500" href="#">
+<span class="material-symbols-outlined" data-icon="store">store</span>
+<span class="text-[10px] uppercase tracking-widest font-medium">Mağaza</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#ADC6FF] bg-[#ADC6FF]/10 rounded-xl px-4 py-1 scale-110" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="text-[10px] uppercase tracking-widest font-medium">Sepetim</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500" href="#">
+<span class="material-symbols-outlined" data-icon="headset_mic">headset_mic</span>
+<span class="text-[10px] uppercase tracking-widest font-medium">Destek</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="text-[10px] uppercase tracking-widest font-medium">Hesabım</span>
+</a>
+</nav>
+</div>
+</body></html>

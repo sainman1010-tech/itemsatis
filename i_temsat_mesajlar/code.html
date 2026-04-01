@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NeonMarket | Mesajlar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#272938",
+              "on-secondary-container": "#8ec370",
+              "tertiary": "#c4c4e0",
+              "surface-variant": "#323443",
+              "surface-tint": "#adc6ff",
+              "outline": "#8c909f",
+              "background": "#101221",
+              "inverse-on-surface": "#2d2f3f",
+              "on-primary-container": "#00285d",
+              "secondary-fixed-dim": "#9fd580",
+              "on-error": "#690005",
+              "surface-container-lowest": "#0b0d1b",
+              "secondary-fixed": "#baf29a",
+              "on-tertiary": "#2d2f45",
+              "on-error-container": "#ffdad6",
+              "error": "#ffb4ab",
+              "surface-dim": "#101221",
+              "on-tertiary-fixed": "#181a2f",
+              "on-background": "#e1e1f6",
+              "surface-container-low": "#191b29",
+              "on-primary": "#002e6a",
+              "primary-container": "#4d8eff",
+              "error-container": "#93000a",
+              "secondary": "#9fd580",
+              "tertiary-fixed": "#e0e0fd",
+              "surface-container-highest": "#323443",
+              "inverse-surface": "#e1e1f6",
+              "on-secondary-fixed": "#072100",
+              "on-tertiary-fixed-variant": "#43455c",
+              "on-tertiary-container": "#26283e",
+              "on-primary-fixed": "#001a42",
+              "surface-bright": "#363848",
+              "tertiary-fixed-dim": "#c4c4e0",
+              "surface": "#101221",
+              "primary-fixed": "#d8e2ff",
+              "secondary-container": "#22510a",
+              "primary": "#adc6ff",
+              "on-secondary-fixed-variant": "#22510a",
+              "on-primary-fixed-variant": "#004395",
+              "outline-variant": "#424754",
+              "on-surface-variant": "#c2c6d6",
+              "primary-fixed-dim": "#adc6ff",
+              "tertiary-container": "#8d8fa9",
+              "on-secondary": "#113800",
+              "inverse-primary": "#005ac2",
+              "surface-container": "#1d1f2d",
+              "on-surface": "#e1e1f6"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .chat-bubble-left { border-radius: 2px 16px 16px 16px; }
+        .chat-bubble-right { border-radius: 16px 2px 16px 16px; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 h-20 bg-[#101221] shadow-[0_8px_30px_rgb(0,0,0,0.12)] font-['Plus_Jakarta_Sans'] tracking-tight">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black text-[#ADC6FF] italic cursor-pointer">NeonMarket</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-[#94A3B8] hover:text-white transition-colors cursor-pointer active:scale-95 duration-200" href="#">Marketplace</a>
+<a class="text-[#94A3B8] hover:text-white transition-colors cursor-pointer active:scale-95 duration-200" href="#">Auctions</a>
+<a class="text-[#94A3B8] hover:text-white transition-colors cursor-pointer active:scale-95 duration-200" href="#">Top-up</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2">
+<span class="material-symbols-outlined text-[#ADC6FF] p-2 hover:bg-[#1D1F2D] rounded-lg transition-all cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-[#ADC6FF] p-2 bg-[#1D1F2D] text-[#ADC6FF] font-bold rounded-lg cursor-pointer">chat_bubble</span>
+</div>
+<button class="bg-primary-container text-on-primary-container px-5 py-2.5 rounded-lg font-bold hover:scale-[1.02] active:scale-95 transition-all">Create Listing</button>
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-primary/20">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="Cyberpunk style digital male avatar with glowing neon blue accents and futuristic headset" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKgaUxzbXx940okIj4tgMRCDbccqU7xui8AaBfDj6XvgeVt6HKIy_e_18jIuNnMd4Jz8RHn88g8QVT1AwLRTZ57A1HnJBHlQDr0aw8cSsSZegwuy2J7VkfIq3D_wHt-s05WqQ6NVziF_C5HrCQv-ft51gloDDW0QOP2xf95S4NF2jsBkul7AmFGkvBYbMLQjdEixIhlfE4dwfXoR5vO6PtLqlMQtS_tbTfixJ0g4qA0fxoNAgj1B1Am9QZypg29Z_Y3zZIdeHelQ"/>
+</div>
+</div>
+</header>
+<aside class="hidden lg:flex flex-col border-r border-white/5 fixed left-0 top-20 h-[calc(100vh-5rem)] w-64 bg-[#0B0D1B] font-['Plus_Jakarta_Sans'] text-sm font-medium z-40">
+<div class="p-6">
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl mb-6">
+<div class="w-10 h-10 rounded-lg overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Close up of a stylized 3D rendered avatar character with a neon blue lighting background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4ujcDt8DVn8x86dkqvBUywvt6Z5H86uFZhxiecSelRUDTC6mQSHpNOpL9XTCB3vs_ceFdMrlP72MPlVeSGtaN_jPmSnmb9WA5Jv8BI-lWcoFf_MwscWQYNOvH3VfdvXLWgo-MGWqtAJP_P2z-RJ96ui2jNLJQFMR78EmE6PUsgZe7gL5Dksvc63WxhcDcHlHjH5psTxDX-yPbgqync_mbT244Q8l8ftRwuWwwRYv5Tx1w-KhQ8wGKGOuVblh3ZnzDySN9bBM5GA"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">CyberUser_01</p>
+<p class="text-[10px] text-secondary uppercase tracking-widest font-extrabold">Elite Seller</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#64748B] hover:text-[#ADC6FF] hover:bg-[#101221] hover:translate-x-1 transition-all duration-300 rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-[#1D1F2D] text-[#ADC6FF] rounded-lg shadow-[0_0_15px_rgba(173,198,255,0.1)] translate-x-1 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">forum</span> Messages
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#64748B] hover:text-[#ADC6FF] hover:bg-[#101221] hover:translate-x-1 transition-all duration-300 rounded-lg" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span> Wallet
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#64748B] hover:text-[#ADC6FF] hover:bg-[#101221] hover:translate-x-1 transition-all duration-300 rounded-lg" href="#">
+<span class="material-symbols-outlined">inventory_2</span> Inventory
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#64748B] hover:text-[#ADC6FF] hover:bg-[#101221] hover:translate-x-1 transition-all duration-300 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+                </a>
+</nav>
+</div>
+<div class="mt-auto p-6 border-t border-white/5">
+<button class="w-full bg-secondary/10 text-secondary border border-secondary/20 py-3 rounded-lg font-bold mb-4 hover:bg-secondary hover:text-on-secondary transition-all">Withdraw Funds</button>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-[#64748B] hover:text-[#ADC6FF] transition-all" href="#">
+<span class="material-symbols-outlined text-sm">headset_mic</span> Support
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-error/70 hover:text-error transition-all" href="#">
+<span class="material-symbols-outlined text-sm">logout</span> Log Out
+                </a>
+</nav>
+</div>
+</aside>
+<main class="flex-1 lg:ml-64 mt-20 h-[calc(100vh-5rem)] flex overflow-hidden">
+<div class="w-full md:w-80 lg:w-96 flex-shrink-0 flex flex-col bg-surface-container-low border-r border-white/5">
+<div class="p-6 border-b border-white/5">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-xl font-bold tracking-tight">Mesajlar</h2>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">edit_square</span>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl pl-10 pr-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/30 transition-all placeholder:text-outline/50" placeholder="Sohbetlerde ara..." type="text"/>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto scrollbar-hide">
+<div class="px-3 py-4 space-y-1">
+<div class="flex items-center gap-4 p-3 rounded-2xl bg-surface-container-high shadow-lg border-l-4 border-primary cursor-pointer group transition-all">
+<div class="relative flex-shrink-0">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait of a young gamer man with neon lighting reflections and a professional microphone in background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCTpIIbThNMhk8UTqjZDnNDQiWwKJgT6zSX5mYmonoryUFQh53laps2qQ6qcJcq_KrxfJ1QIV_XW4HNWnzHV3u-zFCVLrcfChz0Rv-1ZLFJ6vz6h-0nxCkO_IHbc_gZMpNOnA2k-DVntMtes5oBAXC-nxbsmOKOPkhOfq2YDsgUwJ8sBoWY36a_OIJJSGKV_LKIkDf-TOCgajeT_x0x2gEu4K8mLfHkTa4NOJN2MMeP0MNpBEtt_TmiYeOiZ043drrTot__zPUVA"/>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-secondary border-2 border-surface-container-high rounded-full"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h3 class="font-bold text-sm truncate">EliteSlayer_99</h3>
+<span class="text-[10px] text-outline">14:20</span>
+</div>
+<p class="text-xs text-on-surface truncate font-semibold">Ödemeyi yaptım, kontrol eder misin?</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-2xl hover:bg-surface-container-highest cursor-pointer group transition-all">
+<div class="relative flex-shrink-0">
+<img class="w-12 h-12 rounded-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="Fashionable woman gamer with pink hair highlights and glowing headset looking at the camera" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNs9gx6GWcoWP2oT0YlcU30H4DuyMakfIu3Gx0lCYg_TVEfaicDBXjrHOZDyE95u-vAcmCeGe0efWkxuAEdPYfGC0j6NSHq2xTrYu-qb9bwnL6QKA72qwMf48dFCrhgCZBpX3ZYQlEEktWBDgUG-nu9A-HDeaziU2y0jY3VYXu9IOH4pJv_eBQQ8F8WWsDB8gOs--uDlMs-7hLJFda_opdi4hNOfEmHddSAWpO4isFhDKGe1Rs15yzPaM1bQARh0IVvUDbP8r4JQ"/>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-outline border-2 border-surface-container-low rounded-full"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h3 class="font-medium text-sm text-on-surface-variant truncate">NeonQueen</h3>
+<span class="text-[10px] text-outline">Dün</span>
+</div>
+<p class="text-xs text-outline truncate">Hesap bilgileri hala gelmedi.</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-2xl hover:bg-surface-container-highest cursor-pointer group transition-all">
+<div class="relative flex-shrink-0">
+<img class="w-12 h-12 rounded-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="3D avatar icon of a man with sunglasses and techwear clothing in a dark studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtWFxbwWg3VhdxXj0X63UjohW9M610BDDodtsKXY86q9Auh6HqEUOdCzvpjscztA531RA6VXwFy2bVLg4BcCJ3EHNsSubYT7J8wE7onhH8PB5hQ_pEoNhBZM9eym7q4dvk8BPqcPjHB1l9J0DgBJSMuIpg15TOxTt_BLW9NHdOKNzCeg-AEvVQSccWSZpviQcHbxjozPYK8a3zxMwUCMYuQU5fG4fwJabEh2rrWLIbrZTroADYaCbpbZF-IgK6qexQa3B1JX8TqQ"/>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-secondary border-2 border-surface-container-low rounded-full"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h3 class="font-medium text-sm text-on-surface-variant truncate">ViperTrade</h3>
+<span class="text-[10px] text-outline">Pzt</span>
+</div>
+<p class="text-xs text-outline truncate">Teşekkürler, iyi oyunlar dilerim!</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-2xl hover:bg-surface-container-highest cursor-pointer group transition-all">
+<div class="relative flex-shrink-0">
+<img class="w-12 h-12 rounded-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="Stylized portrait of a young man with futuristic glasses reflecting neon city lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcmOeUZuPCKfDqiRNjnXG27OqvBkRZ_UcMCt36nQIMN3AeM6rInKMg13Rsz4hyNcVQ4X1itd5c61dyb0MmLO5Xd-hW9MVgUMX49zK2uu9jttnltJ79dxEfEKlzXB9az0Xon8j2IdBBnLLqIjIqQlyY0fI4tq36fSbuuo_4x8j9T2WpJ0Ot6N0VsHW-DyuCWLxFgxLr-QhF61Gc3pkkzCqh7cf82XV5_THmC_lJDveStcu_kFFZFbNXh6U5cDgZnryCooyRmY2MPQ"/>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-outline border-2 border-surface-container-low rounded-full"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h3 class="font-medium text-sm text-on-surface-variant truncate">GhostMaster</h3>
+<span class="text-[10px] text-outline">12 Haz</span>
+</div>
+<p class="text-xs text-outline truncate">Son fiyat nedir?</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="hidden md:flex flex-1 flex-col bg-surface relative">
+<div class="h-20 flex items-center justify-between px-8 bg-surface-container-low/50 backdrop-blur-md border-b border-white/5">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img class="w-10 h-10 rounded-xl object-cover border border-primary/20" data-alt="Profile photo of a professional gamer with high quality headphones in dark purple lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzZYV2NYYWKhu98pReeVK27yX3_-B97t6nGAjlaqsbON5wGGJyEh8VGGWwS5Jc6-Voc55GH-FjLa3XAhJH55kF4Iuv-hoDRULDVOCqWgdmpFSwIwF9gHJxz93PS9vu7DQX1Kw22z_Ew5-14bNJq4yh4FmU2gDPXTJeYzLQM1mEkI6b1Yl2FDA4dGX4BHqkcS8H6XSFqKoikA0bLpFvFmtgV5-zAc6WPJHh8G99xzUZUQ5UOc7Pv9ZVwYSqwPjOunEIjvE-LUf1nA"/>
+<div class="absolute -bottom-1 -right-1 w-3 h-3 bg-secondary border-2 border-surface-container-low rounded-full"></div>
+</div>
+<div>
+<h2 class="font-bold text-on-surface leading-tight">EliteSlayer_99</h2>
+<div class="flex items-center gap-1.5">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary shadow-[0_0_8px_#9FD580]"></div>
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest">Çevrimiçi</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2.5 rounded-xl hover:bg-surface-container-high text-outline hover:text-primary transition-all">
+<span class="material-symbols-outlined">call</span>
+</button>
+<button class="p-2.5 rounded-xl hover:bg-surface-container-high text-outline hover:text-primary transition-all">
+<span class="material-symbols-outlined">videocam</span>
+</button>
+<button class="p-2.5 rounded-xl hover:bg-surface-container-high text-outline hover:text-primary transition-all">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-8 space-y-6 scrollbar-hide">
+<div class="flex flex-col items-center py-4">
+<span class="px-4 py-1.5 bg-surface-container-highest rounded-full text-[10px] font-bold text-outline uppercase tracking-widest mb-2">Bugün</span>
+</div>
+<div class="flex items-start gap-3 max-w-[80%]">
+<img class="w-8 h-8 rounded-full object-cover mt-1" data-alt="Gamer avatar in a circular frame" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcHoVhgubbMqNu1YKJeaxp2d9QDMsxgqaQhXiQknUCc4FBHeIIUokCk6eNm8Aav_p27WADmcCvg58TAyTNQ2kpckjDsfPCTOYZMOtMex3wsXxjxq8PsK9scjqiP0q7VqG_wOI-fScrFmcnUn1B8eiNLGgkJuvs6AlpyJdZs2K3lcuW_kLw8GM8Cmi4JXgvfh8RfshpvylSsXyP_jCta91ZwndDRo3rxEh4bItbkJAIVLQE6EtXeCeRf8Z4rgUHZQZjhPSy8_0mqw"/>
+<div>
+<div class="chat-bubble-left bg-surface-container-highest p-4 text-sm text-on-surface leading-relaxed shadow-md">
+                            Merhaba, "Asi_Vampir" isimli Valorant hesabı için yazıyorum. İlandaki detaylar hala güncel mi?
+                        </div>
+<span class="text-[10px] text-outline mt-1.5 ml-1 block">14:15</span>
+</div>
+</div>
+<div class="flex items-start gap-3 flex-row-reverse max-w-[80%] ml-auto">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center mt-1 flex-shrink-0">
+<span class="text-[10px] font-bold text-on-primary-container">BEN</span>
+</div>
+<div class="flex flex-col items-end">
+<div class="chat-bubble-right bg-primary p-4 text-sm text-on-primary leading-relaxed shadow-lg font-medium">
+                            Selamlar! Evet, ilan tamamen güncel. Bugün 3 yeni skin daha eklendi hatta. Fiyatı güncellemedim henüz.
+                        </div>
+<span class="text-[10px] text-outline mt-1.5 mr-1 block">14:17</span>
+</div>
+</div>
+<div class="flex items-start gap-3 max-w-[80%]">
+<img class="w-8 h-8 rounded-full object-cover mt-1" data-alt="Gamer avatar in a circular frame" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAMId_oj1M6FxD_mxbCBv9ehl8AZqHymYYOJqHAe8ctLmQkzH3kUNLjRNZhYlimDMStzVrAtS9J_nfkRF9fyimAt47G6wJn7ySnQIBLUFA0mxG_JpS-OEG6cHwCxXnsvsEL3HZoLJ7YdBtKqK6kwge3DIv9chWSU-bGKfP8U6WDTGEjddMo11qriZzOy45WoSqRhSd_8jlpu2IZ3Q6A7T3b6pGwma69tX7CIPCXoquledGMVniwgkoPl_dcJnuBVgpbfWpRLyPGQ"/>
+<div>
+<div class="chat-bubble-left bg-surface-container-highest p-4 text-sm text-on-surface leading-relaxed shadow-md">
+                            Harika. O zaman hemen satın alıyorum. Ödemeyi sisteme geçiyorum şimdi.
+                        </div>
+<span class="text-[10px] text-outline mt-1.5 ml-1 block">14:19</span>
+</div>
+</div>
+<div class="flex items-start gap-3 max-w-[80%]">
+<img class="w-8 h-8 rounded-full object-cover mt-1" data-alt="Gamer avatar in a circular frame" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS96d_LK7CjrXF6WdPrFZN5j76lYaNZtclYblEcmcBHHByViVuawD_DUVdPXim-gwrqx1Qf-0YezKmo1x5yZBwFa7xMfd3xaxjQiEv2EEl76060sMa5ni0mX83JGKHLaGnieu-n8d8P2d5wajkdoqmGV1a6HyZ8ubhs3PSI5L5wE9Ht9dsxiBdudFHJoEssltMwV4XkxXSjViJ7iVYQHYfpOBVTL0ltz9iFdtNa215o2nu2mlv0xoRT7y36Gdq1YT9Cwo6p6onhQ"/>
+<div>
+<div class="chat-bubble-left bg-surface-container-highest p-4 text-sm text-on-surface-variant leading-relaxed shadow-md border-l-4 border-secondary/50">
+                            Ödemeyi yaptım, kontrol eder misin?
+                        </div>
+<span class="text-[10px] text-secondary mt-1.5 ml-1 block font-bold">Yeni Mesaj</span>
+</div>
+</div>
+</div>
+<div class="p-6 bg-surface-container-low/50 backdrop-blur-md">
+<div class="bg-surface-container-lowest rounded-2xl p-2 flex items-center gap-2 border border-white/5 focus-within:border-primary/30 transition-all shadow-inner">
+<button class="p-2.5 text-outline hover:text-primary hover:bg-surface-container-high rounded-xl transition-all">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+<button class="p-2.5 text-outline hover:text-primary hover:bg-surface-container-high rounded-xl transition-all">
+<span class="material-symbols-outlined">image</span>
+</button>
+<div class="w-px h-8 bg-white/5 mx-1"></div>
+<input class="flex-1 bg-transparent border-none text-sm focus:ring-0 placeholder:text-outline/50 py-3 px-2" placeholder="Mesajınızı yazın..." type="text"/>
+<button class="p-2.5 text-outline hover:text-secondary hover:bg-surface-container-high rounded-xl transition-all">
+<span class="material-symbols-outlined">mood</span>
+</button>
+<button class="bg-primary text-on-primary p-3 rounded-xl shadow-lg hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined leading-none block">send</span>
+</button>
+</div>
+<div class="mt-3 flex justify-center">
+<p class="text-[10px] text-outline flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[12px]">security</span>
+                        Güvenliğiniz için ödemeleri NeonMarket üzerinden gerçekleştirin.
+                    </p>
+</div>
+</div>
+</div>
+</main>
+<footer class="lg:ml-64 bg-[#0B0D1B] border-t border-[#1D1F2D] py-8 flex flex-col items-center gap-4 px-12 text-center font-['Plus_Jakarta_Sans'] text-xs text-[#64748B]">
+<div class="flex flex-wrap justify-center gap-6">
+<a class="hover:text-[#ADC6FF] transition-colors cursor-pointer hover:underline underline-offset-4" href="#">Terms of Service</a>
+<a class="hover:text-[#ADC6FF] transition-colors cursor-pointer hover:underline underline-offset-4" href="#">Privacy Policy</a>
+<a class="hover:text-[#ADC6FF] transition-colors cursor-pointer hover:underline underline-offset-4" href="#">Refund Policy</a>
+<a class="hover:text-[#ADC6FF] transition-colors cursor-pointer hover:underline underline-offset-4" href="#">Seller Agreement</a>
+<a class="hover:text-[#ADC6FF] transition-colors cursor-pointer hover:underline underline-offset-4" href="#">About Us</a>
+</div>
+<p class="text-[#64748B]/60 tracking-wide font-medium">© 2024 <span class="text-[#ADC6FF] font-bold">NeonMarket</span>. All rights reserved. Gaming ecosystem.</p>
+</footer>
+</body></html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error": "#690005",
+              "secondary-fixed": "#baf29a",
+              "tertiary": "#c4c4e0",
+              "primary-fixed-dim": "#adc6ff",
+              "outline-variant": "#424754",
+              "surface-dim": "#101221",
+              "on-surface-variant": "#c2c6d6",
+              "surface-container-low": "#191b29",
+              "on-secondary-fixed-variant": "#22510a",
+              "on-secondary-fixed": "#072100",
+              "on-secondary": "#113800",
+              "surface-bright": "#363848",
+              "secondary-container": "#22510a",
+              "primary-fixed": "#d8e2ff",
+              "inverse-surface": "#e1e1f6",
+              "surface-tint": "#adc6ff",
+              "on-primary": "#002e6a",
+              "on-background": "#e1e1f6",
+              "surface-container-highest": "#323443",
+              "surface": "#101221",
+              "on-primary-container": "#00285d",
+              "on-tertiary": "#2d2f45",
+              "surface-container-high": "#272938",
+              "on-tertiary-container": "#26283e",
+              "tertiary-fixed": "#e0e0fd",
+              "on-tertiary-fixed": "#181a2f",
+              "on-surface": "#e1e1f6",
+              "inverse-primary": "#005ac2",
+              "error": "#ffb4ab",
+              "primary-container": "#4d8eff",
+              "on-primary-fixed-variant": "#004395",
+              "primary": "#adc6ff",
+              "error-container": "#93000a",
+              "tertiary-fixed-dim": "#c4c4e0",
+              "surface-variant": "#323443",
+              "surface-container": "#1d1f2d",
+              "secondary": "#9fd580",
+              "on-error-container": "#ffdad6",
+              "surface-container-lowest": "#0b0d1b",
+              "secondary-fixed-dim": "#9fd580",
+              "outline": "#8c909f",
+              "inverse-on-surface": "#2d2f3f",
+              "on-tertiary-fixed-variant": "#43455c",
+              "background": "#101221",
+              "on-primary-fixed": "#001a42",
+              "tertiary-container": "#8d8fa9",
+              "on-secondary-container": "#8ec370"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #101221;
+        }
+        .content-gradient {
+            background: linear-gradient(180deg, rgba(16, 18, 33, 0) 0%, rgba(16, 18, 33, 1) 100%);
+        }
+    </style>
+</head>
+<body class="font-body text-on-surface antialiased">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 h-16 bg-[#101221] shadow-[0px_4px_20px_rgba(0,0,0,0.4)] flex justify-between items-center px-6 lg:px-12 font-['Plus_Jakarta_Sans'] antialiased tracking-tight">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black italic tracking-tighter text-[#ADC6FF]">İtemSatış</span>
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-[#94A3B8] hover:text-[#ADC6FF] transition-colors" href="#">Pazar Yeri</a>
+<a class="text-[#ADC6FF] border-b-2 border-[#ADC6FF] pb-1" href="#">Haberler</a>
+<a class="text-[#94A3B8] hover:text-[#ADC6FF] transition-colors" href="#">Destek</a>
+<a class="text-[#94A3B8] hover:text-[#ADC6FF] transition-colors" href="#">İlanlarım</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex gap-3 mr-4">
+<button class="material-symbols-outlined text-[#ADC6FF] hover:bg-[#272938] hover:scale-105 transition-all duration-300 p-2 rounded-full">notifications</button>
+<button class="material-symbols-outlined text-[#ADC6FF] hover:bg-[#272938] hover:scale-105 transition-all duration-300 p-2 rounded-full">chat_bubble</button>
+<button class="material-symbols-outlined text-[#ADC6FF] hover:bg-[#272938] hover:scale-105 transition-all duration-300 p-2 rounded-full">account_balance_wallet</button>
+</div>
+<button class="bg-[#ADC6FF] text-[#00285d] px-4 py-2 rounded-lg font-bold hover:scale-105 active:scale-95 transition-all duration-300">Bakiye Yükle</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-[#ADC6FF]">
+<img alt="Kullanıcı Profili" data-alt="close-up portrait of a young male gamer with neon lighting highlights on his face and sharp focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWvvSAqCtVl1mkpir-PbxPcZlhUOBPYXi87dhzrkHTIHGGmMXHxSGwPwYIxqxtTqmDLWUJHhqJ2n6gu5P7u0iv0_Lm8EIc48zrIWrmpkmmeV1qogc7Am03GQmOTNLalMA4ZzH0WDD0U7J9QBo1KUmgCsR4RamSuyRKiNOg_Q5GlvdwkoSejCRiJ9PUXXCxE4zX8xNdmmznVjlqfGKN8oo8r6tM-T6vMgGUaEQjsQi7JOkeY5lEQCFI0U2uPEJrlZzwQi44baiPEA"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-[#101221] hidden lg:flex flex-col py-6 gap-2 font-['Plus_Jakarta_Sans'] text-sm font-medium">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+<div>
+<p class="text-on-surface font-bold">Oyuncu Paneli</p>
+<p class="text-xs text-secondary">Pro Üye</p>
+</div>
+</div>
+<a class="mx-4 px-4 py-3 bg-[#1D1F2D] text-[#ADC6FF] rounded-r-full shadow-[4px_0_0_0_#ADC6FF] flex items-center gap-3 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">article</span>
+            Haber Detay
+        </a>
+<a class="mx-4 px-4 py-3 text-[#94A3B8] hover:bg-[#1D1F2D]/50 hover:text-white flex items-center gap-3 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">dashboard_customize</span>
+            İlan Yönetimi
+        </a>
+<a class="mx-4 px-4 py-3 text-[#94A3B8] hover:bg-[#1D1F2D]/50 hover:text-white flex items-center gap-3 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">shopping_cart_checkout</span>
+            Sipariş Takibi
+        </a>
+<a class="mx-4 px-4 py-3 text-[#94A3B8] hover:bg-[#1D1F2D]/50 hover:text-white flex items-center gap-3 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+            Bakiye İşlemleri
+        </a>
+<a class="mx-4 px-4 py-3 text-[#94A3B8] hover:bg-[#1D1F2D]/50 hover:text-white flex items-center gap-3 hover:translate-x-1 transition-transform duration-200 border-b border-white/5 pb-4 mb-4" href="#">
+<span class="material-symbols-outlined">settings</span>
+            Ayarlar
+        </a>
+<div class="mt-auto px-6">
+<button class="w-full bg-secondary-container text-on-secondary-container py-3 rounded-xl font-bold flex items-center justify-center gap-2 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">add_circle</span>
+                İlan Ver
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 pt-16 min-h-screen bg-surface-dim">
+<!-- Hero Section -->
+<div class="relative w-full h-[614px] overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="cinematic widescreen shot of a futuristic esports arena with vibrant blue and magenta neon lights and a massive digital screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4z9LXdfvRdkD22sTVhL7iBprh5-MDKUTNElcQSbdXnW8Jf1eVLFsfVP9xWOeTuZ8Af9CPKL9Mu7pJj1i2UGvxyk6qhJwFywT4FtVwHaqIC7HYA4aoEzAt2GTRPccsOLogsfVcxB2UIjbbpiaTHhHHHIUpdrz36qf5zJn3owCi9ZlzPli2R0Up5ccoQY2N6TswlhObZgIivZISMKiS1ftr9damZK_BnouyVOqqmbL0aLaNPPGqvodnj2McQVO2llb_6AsOROE3sg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-surface-dim/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 w-full p-8 lg:p-12">
+<div class="max-w-4xl">
+<div class="flex items-center gap-3 mb-4">
+<span class="bg-primary-container text-on-primary-container px-3 py-1 rounded-lg text-xs font-bold tracking-widest uppercase">ESPOR</span>
+<span class="text-on-surface-variant text-sm">12 Haziran 2024</span>
+</div>
+<h1 class="text-4xl lg:text-6xl font-black tracking-tighter text-on-surface leading-tight mb-6">
+                        VALORANT ŞAMPİYONLAR TURU 2024: <br/>YENİ BÖLÜM VE GECE PAZARI DETAYLARI
+                    </h1>
+</div>
+</div>
+</div>
+<div class="px-6 lg:px-12 py-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Article Body -->
+<article class="lg:col-span-8 space-y-8">
+<div class="bg-surface-container p-8 lg:p-12 rounded-xl shadow-2xl">
+<p class="text-xl text-on-surface-variant leading-relaxed font-light mb-10 italic border-l-4 border-primary pl-6">
+                        Oyun dünyasının kalbi bu hafta Valorant ile atıyor. Yeni güncelleme notları, beklenen gece pazarı takvimi ve espor arenasındaki son gelişmelerle dolu kapsamlı bir rehber hazırladık.
+                    </p>
+<div class="prose prose-invert prose-lg max-w-none space-y-6 text-on-surface/90 leading-loose">
+<p>
+                            Riot Games, popüler FPS oyunu Valorant için merakla beklenen 8. Bölüm 3. Kısım detaylarını resmen paylaştı. Bu güncelleme sadece yeni skin paketlerini değil, aynı zamanda rekabetçi oyun yapısını kökten değiştirecek dengelemeleri de beraberinde getiriyor. Profesyonel oyuncuların merakla beklediği "Duelist" meta değişiklikleri, artık oyunu daha stratejik bir boyuta taşıyor.
+                        </p>
+<h3 class="text-2xl font-bold text-primary mt-10">Gece Pazarı Ne Zaman Dönüyor?</h3>
+<p>
+                            Oyuncuların en çok sorduğu soru cevabını buldu. Gece Pazarı, 22 Haziran itibarıyla mağazadaki yerini alacak. Bu seferki indirim havuzunda özellikle "Reaver" ve "Oni" serilerinin sıkça karşımıza çıkacağı söyleniyor. Unutmayın, Gece Pazarı her oyuncuya özel rastgele teklifler sunar, bu yüzden cüzdanlarınızı şimdiden hazırlayın!
+                        </p>
+<div class="my-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="rounded-xl overflow-hidden bg-surface-container-highest aspect-video">
+<img class="w-full h-full object-cover hover:scale-110 transition-transform duration-700" data-alt="close-up of a high-end mechanical gaming keyboard with custom keycaps and pulsing RGB rainbow backlighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk9NjRjokbbIq-x-M1YNfGRSYVNC1UnJ95IJGEF19o1R-HzyL9oFhnv9GwF-Yu37zy7obMlsi8edIKrikOxy5_zyOuEvI7578NVhiNa3YdFwmmwnTF4Sy49dfJmc5KV6c54v-KEG-jhHs_qRufXLnkgDVoBF9uCAONe7EZ7fl_sOXsgZPVBhEWPaCGprXAiKLtleMCtunI6A9_DMePZ0ihUtNynrSBhAkRNiGB7-kaj6Ax3TpnIf9Wza-qGv4kU2E5OmIHqaXJ6g"/>
+</div>
+<div class="rounded-xl overflow-hidden bg-surface-container-highest aspect-video">
+<img class="w-full h-full object-cover hover:scale-110 transition-transform duration-700" data-alt="aesthetic overhead shot of a clean minimalist gaming setup with neon ambient lighting and a high-resolution monitor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwtDdnFGDAhYBU1ij2QEKra9rkYPjDBuXhnGJP9tKN9oBdsXvmOopsIPgxp-o_4kI79bwQI45XARgN_4PXKTqvU1JwrwnJqHDDz88qHEmjmwchvlHFfRib-JtxdZkv-cfT7aP_zPqYKyvb1hn2DVwZ_A74XrUDYHtO4Fqf1cBcY40t3xsM_XixzCvHsKX_RwZ8CT02oNL9eW8WNvw0uQUEpqa8iN5HdW4pMr09Y6D3T0SI0NR_K9mW3KVON8-yoLDf0zhypGBu9w"/>
+</div>
+</div>
+<p>
+                            Espor tarafında ise VCT 2024 EMEA ligi heyecanı doruk noktasına ulaştı. Temsilcimiz Fut Esports, son maçında sergilediği üstün performansla play-off biletini cebine koymayı başardı. Takım kaptanı yaptığı açıklamada, "Hedefimiz Madrid ve bu yolda hiçbir engeli tanımıyoruz" diyerek taraftarlarına güven aşıladı.
+                        </p>
+<div class="bg-surface-container-high p-8 rounded-xl border-l-4 border-secondary my-8">
+<h4 class="text-secondary font-bold mb-2">EDİTÖRÜN NOTU</h4>
+<p class="text-sm">VCT heyecanını takip ederken en ucuz Valorant Points (VP) ürünleri için İtemSatış mağazamızı ziyaret etmeyi unutmayın. En hızlı teslimat garantisiyle rekabetin parçası olun!</p>
+</div>
+<p>
+                            Sonuç olarak, Valorant hem içerik hem de espor tarafında dolu dolu bir ay vaat ediyor. Yeni güncelleme ile birlikte gelecek olan harita havuzu değişiklikleri, oyuncuların stratejilerini tekrar gözden geçirmesine neden olacak. Split haritasının geçici olarak havuzdan çıkarılması ve yerine Haven'ın dönmesi, toplulukta büyük sevinç yarattı.
+                        </p>
+</div>
+<!-- Tags -->
+<div class="mt-12 pt-8 border-t border-white/5 flex flex-wrap gap-2">
+<span class="px-4 py-1 bg-surface-container-highest text-on-surface-variant text-xs rounded-full hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">#valorant</span>
+<span class="px-4 py-1 bg-surface-container-highest text-on-surface-variant text-xs rounded-full hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">#vct2024</span>
+<span class="px-4 py-1 bg-surface-container-highest text-on-surface-variant text-xs rounded-full hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">#gecepazarı</span>
+<span class="px-4 py-1 bg-surface-container-highest text-on-surface-variant text-xs rounded-full hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">#riotgames</span>
+</div>
+</div>
+</article>
+<!-- Sidebar Widgets -->
+<aside class="lg:col-span-4 space-y-10">
+<!-- Popular Listings Widget -->
+<section class="bg-surface-container rounded-xl overflow-hidden shadow-lg">
+<div class="p-6 bg-surface-container-high border-b border-white/5 flex items-center justify-between">
+<h3 class="font-bold text-on-surface">Popüler İlanlar</h3>
+<span class="material-symbols-outlined text-primary">local_fire_department</span>
+</div>
+<div class="p-4 space-y-4">
+<!-- Item 1 -->
+<div class="flex items-center gap-4 group cursor-pointer p-2 hover:bg-white/5 rounded-lg transition-all">
+<div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="digital item icon for a gaming asset with vibrant purple glowing effects and high detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjA1YbSIiDLy_r0-YyLjbHQCdm3i2zkGGYYlKOHgIz2s33Vn1U5UWSawbUn6rVKWCLm8B90WB92Q6WIZL96GLLtdHTbSYra7FTEbgKxxWd7uqOLvanLVHU8DXgfZxv4nPvDFSG5MN3JEnLmxWAB34QpQIdmCcopJrnjeNqz2wBWvlOs-GzbYcpx-IZoYH7YBIWoJRsl6aLDT-OtT7mbWdPj_HWsMVt8QZakOzcdHRB2gAsKZMT_t5zGcbGpFWp-XWt5Sn42e_l1A"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-on-surface truncate group-hover:text-primary transition-colors">7500 VP VALORANT TR</p>
+<div class="flex items-center gap-2">
+<span class="text-secondary font-bold">1.250 TL</span>
+<span class="text-[10px] text-on-surface-variant line-through">1.400 TL</span>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center gap-4 group cursor-pointer p-2 hover:bg-white/5 rounded-lg transition-all">
+<div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="small digital render of a fantasy character skin with intricate armor details" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP00QqxihEgLkmx-Lut-VjLBjVn123pU641fdbF8KyBEa5SUEfZbfYRX3VJbjF0VAqyBdX477bo357Gquq6Sk0DNEkQHK4wmXmTus0_xF-WyOUHLV__ZTkc1gNKk8CJFo329G5NzdMBUOIsgR3_uVC-Sdalwijj9kmEFmd0FR8VWnEWp4WHvNUdJ35UvHwmtrCkmaN6BVNYVTE49WqmCfhSW9s49Fv9pVWxTU1VjwDjSr01XQR9foiY77WtlQwS0eZrKpr8yLPeg"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-on-surface truncate group-hover:text-primary transition-colors">Silver 4 Smurf Hesap</p>
+<div class="flex items-center gap-2">
+<span class="text-secondary font-bold">450 TL</span>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center gap-4 group cursor-pointer p-2 hover:bg-white/5 rounded-lg transition-all">
+<div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="abstract digital asset representing game currency with golden coin shapes and light glints" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXAzftkLrwuz9c1DI9cawbxi8-uvUR7vAo5GwmgEsQ5-prGUnbadq4-JfA792YA_CAUusVaZ4fyGj9wqmHx0Mxkxh5I7vMSreczLeCmFoEcFlREMhDtiY-3Jb479QMsJSKzkkGLGJm3PP7crMgFd52gtJCT6Ej-3OfTVoV2JhZByWP2vMyWiOyg3pN1YfeJ2vxiSSFA7hYngvvJJJDYGQTh7fblYejoPS-MwcUKZq7uYP5bcQN9E8Qh4N3tPLmDCdAx0A8w_Z3uA"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-on-surface truncate group-hover:text-primary transition-colors">Steam 50 USD Cüzdan Kodu</p>
+<div class="flex items-center gap-2">
+<span class="text-secondary font-bold">1.680 TL</span>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full py-4 text-xs font-bold text-primary hover:bg-primary/10 transition-colors uppercase tracking-widest">Tüm İlanları Gör</button>
+</section>
+<!-- More News Widget -->
+<section class="space-y-6">
+<h3 class="text-xl font-black italic tracking-tight text-on-surface flex items-center gap-2">
+<span class="w-2 h-8 bg-primary rounded-full"></span>
+                        DİĞER HABERLER
+                    </h3>
+<div class="space-y-4">
+<div class="group cursor-pointer relative overflow-hidden rounded-xl h-32">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="background blur of a gaming convention with soft bokeh lights and crowds in silhouette" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANnOFG7DC_3tJ1Dh3dw-9WWE6KO5BlxLOTf6ZmP_MdtemNcCWGvkYApcDfugsnNIpRHTdQ3X-BLC-9lzTEgGmxiZwywqcdDFbGyexFEvrJD7uh3nI1lrhWjNNB6WHtanhACNnxNjvQPTe80sugcyI9zkxLr2usPDtBwNRIA0Bz_1easaHou9EsfwPKYbh20zqmDGoit3wH7q3c7NMJF96tjcf1deZJIBsuu-o8nS-iA2tKGlJcwhO2jT0W76XpOeM8JJmLFW4gqQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim to-transparent p-4 flex flex-col justify-end">
+<span class="text-[10px] font-bold text-secondary-fixed uppercase mb-1">GÜNCELLEME</span>
+<h4 class="text-sm font-bold text-on-surface line-clamp-2">Steam Yaz İndirimleri Başlıyor: İşte İlk Sızıntılar</h4>
+</div>
+</div>
+<div class="group cursor-pointer relative overflow-hidden rounded-xl h-32">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="dynamic shot of a professional gamer at a desk with focused expression and headset" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHQYfuSnVRl5d6Sbsrwm6fdFKZb8VHFHPkliHbFyux8p4_hrIsGOzfUdL_T21Il9WFA23R2TJOLSHKpW92SmhrezBT3101EwmyJUm3s80EAlFiZZvxK9NdrzIsr00_dmrwbbMxanw46qjbdpqpejM5HF0xIT7M_Zj8nZ0vauX8jbanSBQkUyIHsTiThaWqknLdg1uuRS4JGyF-alzKIyNx1ske6PnQlGpW7hzv9CpY9DUgx7n9JJC4WATm30XHuFeKOT6v5XPQvQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim to-transparent p-4 flex flex-col justify-end">
+<span class="text-[10px] font-bold text-secondary-fixed uppercase mb-1">REHBER</span>
+<h4 class="text-sm font-bold text-on-surface line-clamp-2">League of Legends Rank Atlama Taktikleri (2024)</h4>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter/CTA -->
+<section class="bg-gradient-to-br from-primary/20 to-surface-container rounded-xl p-8 border border-primary/10 relative overflow-hidden">
+<span class="material-symbols-outlined text-6xl text-primary/10 absolute -right-4 -bottom-4">mail</span>
+<h3 class="text-lg font-bold mb-2">Haberleri Kaçırma!</h3>
+<p class="text-xs text-on-surface-variant mb-6 leading-relaxed">En yeni oyun haberleri ve özel indirimlerden anında haberdar olmak için bültene abone ol.</p>
+<div class="flex flex-col gap-3">
+<input class="bg-surface-container-lowest border-none rounded-lg text-sm focus:ring-2 focus:ring-primary/50 text-on-surface w-full" placeholder="E-posta adresin" type="email"/>
+<button class="bg-primary text-on-primary py-2 rounded-lg font-bold text-sm hover:scale-105 transition-transform">Abone Ol</button>
+</div>
+</section>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 mt-auto bg-gradient-to-t from-[#101221] to-[#0B0D1B] flex flex-col items-center justify-center gap-6 border-t border-[#1D1F2D] font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest">
+<div class="text-lg font-bold text-[#ADC6FF]">İtemSatış</div>
+<nav class="flex flex-wrap justify-center gap-8 px-6 text-center">
+<a class="text-[#475569] hover:text-[#ADC6FF] hover:underline underline-offset-4 transition-opacity duration-300" href="#">Kullanım Koşulları</a>
+<a class="text-[#475569] hover:text-[#ADC6FF] hover:underline underline-offset-4 transition-opacity duration-300" href="#">Gizlilik Politikası</a>
+<a class="text-[#475569] hover:text-[#ADC6FF] hover:underline underline-offset-4 transition-opacity duration-300" href="#">İletişim</a>
+<a class="text-[#475569] hover:text-[#ADC6FF] hover:underline underline-offset-4 transition-opacity duration-300" href="#">Sıkça Sorulan Sorular</a>
+</nav>
+<div class="text-[#9FD580] mt-4">
+            © 2024 İtemSatış - Neon Nocturne Edition
+        </div>
+</footer>
+</body></html>

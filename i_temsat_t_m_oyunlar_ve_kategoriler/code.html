@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>İtemSatış Tüm Oyunlar ve Kategoriler</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-container": "#4d8eff",
+              "on-tertiary-container": "#26283e",
+              "on-surface-variant": "#c2c6d6",
+              "on-background": "#e1e1f6",
+              "surface-dim": "#101221",
+              "secondary-fixed-dim": "#9fd580",
+              "on-secondary-container": "#8ec370",
+              "on-tertiary": "#2d2f45",
+              "surface-bright": "#363848",
+              "outline": "#8c909f",
+              "on-error-container": "#ffdad6",
+              "primary": "#adc6ff",
+              "inverse-surface": "#e1e1f6",
+              "surface-variant": "#323443",
+              "surface-tint": "#adc6ff",
+              "secondary": "#9fd580",
+              "on-surface": "#e1e1f6",
+              "surface-container-high": "#272938",
+              "outline-variant": "#424754",
+              "on-secondary-fixed-variant": "#22510a",
+              "tertiary-container": "#8d8fa9",
+              "inverse-primary": "#005ac2",
+              "secondary-container": "#22510a",
+              "on-primary": "#002e6a",
+              "secondary-fixed": "#baf29a",
+              "surface-container-low": "#191b29",
+              "on-secondary-fixed": "#072100",
+              "on-primary-fixed": "#001a42",
+              "on-error": "#690005",
+              "primary-fixed-dim": "#adc6ff",
+              "surface-container-highest": "#323443",
+              "error": "#ffb4ab",
+              "tertiary-fixed": "#e0e0fd",
+              "tertiary-fixed-dim": "#c4c4e0",
+              "tertiary": "#c4c4e0",
+              "surface": "#101221",
+              "primary-fixed": "#d8e2ff",
+              "inverse-on-surface": "#2d2f3f",
+              "surface-container-lowest": "#0b0d1b",
+              "background": "#101221",
+              "surface-container": "#1d1f2d",
+              "error-container": "#93000a",
+              "on-tertiary-fixed-variant": "#43455c",
+              "on-secondary": "#113800",
+              "on-primary-container": "#00285d",
+              "on-primary-fixed-variant": "#004395",
+              "on-tertiary-fixed": "#181a2f"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #101221; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-header { background: rgba(16, 18, 33, 0.8); backdrop-filter: blur(12px); }
+        .category-card:hover .glow-effect { opacity: 1; }
+        .glow-effect { opacity: 0; transition: opacity 0.3s ease; }
+    </style>
+</head>
+<body class="text-on-surface selection:bg-primary/30">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-md shadow-xl shadow-blue-900/10">
+<div class="flex justify-between items-center px-8 py-4 w-full max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-8">
+<a class="text-2xl font-black italic tracking-tighter text-blue-400" href="#">NeonNocturne</a>
+<nav class="hidden md:flex gap-6 font-plus-jakarta text-sm font-medium tracking-wide">
+<a class="text-slate-400 hover:text-slate-100 transition-colors" href="#">Marketplace</a>
+<a class="text-blue-400 border-b-2 border-blue-400 pb-1" href="#">Categories</a>
+<a class="text-slate-400 hover:text-slate-100 transition-colors" href="#">Live Deals</a>
+<a class="text-slate-400 hover:text-slate-100 transition-colors" href="#">Merchant Hub</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-lg">search</span>
+<input class="bg-slate-900 border-none rounded-lg pl-10 pr-4 py-2 text-sm w-64 focus:ring-2 focus:ring-blue-400/50 transition-all text-on-surface placeholder:text-slate-600" placeholder="Oyun veya kategori ara..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-slate-400 hover:text-blue-400 transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-2 text-slate-400 hover:text-blue-400 transition-colors"><span class="material-symbols-outlined">shopping_cart</span></button>
+<div class="h-8 w-[1px] bg-slate-800 mx-2"></div>
+<button class="px-4 py-2 text-sm font-bold text-slate-200 hover:text-white">Login</button>
+<button class="px-5 py-2 text-sm font-bold bg-primary-container text-on-primary-container rounded-lg hover:scale-[1.02] active:scale-95 transition-all">List Item</button>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-28 pb-20 px-8 max-w-screen-2xl mx-auto">
+<!-- Hero Section -->
+<section class="mb-12 relative overflow-hidden rounded-xl bg-surface-container-low p-12">
+<div class="relative z-10 max-w-2xl">
+<span class="text-primary font-bold tracking-widest text-xs uppercase mb-3 block">Neon Nocturne Marketplace</span>
+<h1 class="text-5xl font-black text-on-surface mb-6 leading-tight">İtemSatış Tüm Oyunlar ve Kategoriler</h1>
+<p class="text-on-surface-variant text-lg mb-8 leading-relaxed">
+                    Türkiye'nin en güvenilir oyuncu pazar yerinde binlerce ilan arasından aradığını bul. Hesap, item, skin ve e-pin kategorilerinde en iyi fiyat garantisi.
+                </p>
+<div class="flex gap-4">
+<button class="px-8 py-4 bg-primary text-on-primary font-bold rounded-lg flex items-center gap-2 hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined">rocket_launch</span>
+                        Popüler Kategoriler
+                    </button>
+<button class="px-8 py-4 bg-surface-container-high text-on-surface font-bold rounded-lg flex items-center gap-2 hover:bg-surface-variant transition-all">
+                        Yardım Al
+                    </button>
+</div>
+</div>
+<!-- Decorative Background Element -->
+<div class="absolute -right-20 -top-20 w-96 h-96 bg-primary/10 blur-[100px] rounded-full"></div>
+<div class="absolute right-20 bottom-0 w-80 h-80 bg-secondary/5 blur-[80px] rounded-full"></div>
+</section>
+<!-- Category Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Category Card: Valorant -->
+<div class="group relative category-card bg-surface-container rounded-xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2">
+<div class="absolute inset-0 glow-effect bg-gradient-to-br from-primary/20 via-transparent to-transparent pointer-events-none"></div>
+<div class="aspect-[16/9] relative overflow-hidden">
+<img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" data-alt="Stylized Valorant cinematic artwork with neon red and blue lighting, Jett and Phoenix characters in a tactical pose" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGLSIvLJMlNdR70rBNWqClz8cOdJJBYZxOOJZmsCPFifUcu5cMz3qxixGsgTnQB14QAqVd9VzO2OA6qJfPsNUey055LHcGL0Czd6U57cc28tyujeDPrnL_-uWtIAnccVUf34XBxe7fuAXtkmmoT5l8EA31kVHEbuaFFHIDJJn9iytTMVPThoOoZ_1psb7PiLhZ75UBGGBhxbd1QRWuL-ujqarVgQxsjAc3mNfzwvViuNp3SvM3ueRj_wtRlHpyQierBAYAfa3lEA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+<div class="absolute top-4 right-4 bg-primary-container/90 text-on-primary-container text-[10px] font-bold px-2 py-1 rounded uppercase tracking-tighter">Popüler</div>
+</div>
+<div class="p-6 relative">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-bold text-on-surface">Valorant</h3>
+<p class="text-xs text-on-surface-variant">Hesap, Skin, VP</p>
+</div>
+<span class="material-symbols-outlined text-primary" data-weight="fill">verified</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-container-high text-[10px] text-on-surface-variant px-2 py-1 rounded font-bold uppercase tracking-widest">Random Hesap</span>
+<span class="bg-surface-container-high text-[10px] text-on-surface-variant px-2 py-1 rounded font-bold uppercase tracking-widest">Rank Boost</span>
+</div>
+<div class="flex justify-between items-center border-t border-white/5 pt-4">
+<span class="text-xs text-on-surface-variant">12.4k İlan</span>
+<span class="text-primary font-bold text-sm">Göz At →</span>
+</div>
+</div>
+</div>
+<!-- Category Card: League of Legends -->
+<div class="group relative category-card bg-surface-container rounded-xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2">
+<div class="absolute inset-0 glow-effect bg-gradient-to-br from-secondary/20 via-transparent to-transparent pointer-events-none"></div>
+<div class="aspect-[16/9] relative overflow-hidden">
+<img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" data-alt="Epic League of Legends splash art featuring a mystical forest setting with bright teal and purple energy glows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0jzWDtlAlDSgmbdh15uSHsEzKlwlpy40Bi30aYaW0LtgsXaP7q83hLckRQqMs6EEgEhKIlPICht8SLSbWFFxFtOgoiJ7LrByqfy_3ijJAtRGoX6QpBZmTkj4C1m6zF1D_UZYZxohFRKKo4fjS9UhlUNDCsWt3pDfouzUl4w8NsvBTAahOd_e2Gt_cgKZj_NmwcPcFJJXMjGNFKCL3CRuEV0wgzScB3nul1Ihpl49V5e3WnF-GHIhEgErAjgA7hnVjanTzOuW6Pw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-bold text-on-surface">League of Legends</h3>
+<p class="text-xs text-on-surface-variant">Hesap, RP, Elokazan</p>
+</div>
+<span class="material-symbols-outlined text-secondary" data-weight="fill">shield</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-container-high text-[10px] text-on-surface-variant px-2 py-1 rounded font-bold uppercase tracking-widest">Unranked 30Lv</span>
+<span class="bg-surface-container-high text-[10px] text-on-surface-variant px-2 py-1 rounded font-bold uppercase tracking-widest">Script</span>
+</div>
+<div class="flex justify-between items-center border-t border-white/5 pt-4">
+<span class="text-xs text-on-surface-variant">8.9k İlan</span>
+<span class="text-secondary font-bold text-sm">Göz At →</span>
+</div>
+</div>
+</div>
+<!-- Category Card: CS2 -->
+<div class="group relative category-card bg-surface-container rounded-xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2">
+<div class="absolute inset-0 glow-effect bg-gradient-to-br from-tertiary-container/20 via-transparent to-transparent pointer-events-none"></div>
+<div class="aspect-[16/9] relative overflow-hidden">
+<img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" data-alt="Counter-Strike 2 scene showing a high-detail golden knife skin on a dusty warehouse background with sunlight rays" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhzHREzJWHIhmPb-yuOqfr5w_Z5XnoVnmg7MOfiBBhD_avzV4IkcPU2SnLPj1i42BRuah6urZcgAHM4QWyWTqovt5lpY766gx4p6HtiWTXANwWmNg0y0VTgdIukew0oDLPErlGJUJPlqL9JJtB_d1cRr2cVfkhqgb8wPwmPKON0nIU_nLq8psL2D-JSWjO0tcDMUogCUwA13rsa0NV714wy6uZHYuK1RixwZ7iTbixIKzBnBr7BqMi7cevyoNpZjMBbixp0zGdsw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-bold text-on-surface">Counter-Strike 2</h3>
+<p class="text-xs text-on-surface-variant">Skins, Bıçaklar, Kasa</p>
+</div>
+<span class="material-symbols-outlined text-tertiary">inventory_2</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-container-high text-[10px] text-on-surface-variant px-2 py-1 rounded font-bold uppercase tracking-widest">Pazar</span>
+<span class="bg-surface-container-high text-[10px] text-on-surface-variant px-2 py-1 rounded font-bold uppercase tracking-widest">Kelebek Bıçak</span>
+</div>
+<div class="flex justify-between items-center border-t border-white/5 pt-4">
+<span class="text-xs text-on-surface-variant">15.2k İlan</span>
+<span class="text-tertiary font-bold text-sm">Göz At →</span>
+</div>
+</div>
+</div>
+<!-- Category Card: Knight Online -->
+<div class="group relative category-card bg-surface-container rounded-xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2">
+<div class="absolute inset-0 glow-effect bg-gradient-to-br from-error/10 via-transparent to-transparent pointer-events-none"></div>
+<div class="aspect-[16/9] relative overflow-hidden">
+<img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" data-alt="Classic fantasy mmorpg environment with stone castles, warriors in armor, and a dark atmospheric sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArglBHTmhV83Y0V170ScuxFOqZ1PR-EUjgdrUBGHPsU8lKStD2CuDI9KL9Pz-X8Frku55fcihBu448HpvzOtiVPm84gLpVSjIOdBob2S6hW0x1reR9YEzOG_-nUOSJtGm1zMoBudnDVQEYsh4n44eBjDKcvJwnubr0u_PPcm_PZniymgSekTT9ZGmL8XFoaCYDIznEoaHOGm76kIVozr4TKQeViS2Pw55vp8KrSz29FsYp2Hyzm8IhZsc2aUXhzNXPzWXg_qBpag"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+<div class="absolute top-4 right-4 bg-error/80 text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-tighter">Canlı GB</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-bold text-on-surface">Knight Online</h3>
+<p class="text-xs text-on-surface-variant">GB, İtem, Ring</p>
+</div>
+<span class="material-symbols-outlined text-error">swords</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-container-high text-[10px] text-on-surface-variant px-2 py-1 rounded font-bold uppercase tracking-widest">Agartha GB</span>
+<span class="bg-surface-container-high text-[10px] text-on-surface-variant px-2 py-1 rounded font-bold uppercase tracking-widest">CSS</span>
+</div>
+<div class="flex justify-between items-center border-t border-white/5 pt-4">
+<span class="text-xs text-on-surface-variant">24.1k İlan</span>
+<span class="text-error font-bold text-sm">Göz At →</span>
+</div>
+</div>
+</div>
+<!-- Category Card: Steam -->
+<div class="group relative category-card bg-surface-container rounded-xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2">
+<div class="absolute inset-0 glow-effect bg-gradient-to-br from-primary/20 via-transparent to-transparent pointer-events-none"></div>
+<div class="aspect-[16/9] relative overflow-hidden">
+<img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" data-alt="Minimalist abstract digital landscape with a glowing steam deck icon and sleek futuristic geometric shapes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoYjQ_bsog5ICuP1xv_SFaFHAwq_iByDEPrbDicjt-yf3D7-GG6iupvZoVdWmJcL5fBJayHcC9f41d3xFZZsIa3FDk-8kS-s5nVog_KWPU7lV_PW0eRdw4z2p9k_J5QW1qViXYWgA707fMUuGhV8-ddtqJEfja6pdyW8TY0gHB5Imt0WhoANZci04rKnbr2UCfapCs8uQaLDA41oUeMxDpqahfPs2vmOzkEuE87tW7z_6CLw4u2hn7a4oWtzUmMIP2WEvPk8Czfg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-bold text-on-surface">Steam Cüzdan</h3>
+<p class="text-xs text-on-surface-variant">Cüzdan Kodu, Oyun</p>
+</div>
+<span class="material-symbols-outlined text-primary">token</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-container-high text-[10px] text-on-surface-variant px-2 py-1 rounded font-bold uppercase tracking-widest">Hızlı Teslimat</span>
+<span class="bg-surface-container-high text-[10px] text-on-surface-variant px-2 py-1 rounded font-bold uppercase tracking-widest">%20 İndirim</span>
+</div>
+<div class="flex justify-between items-center border-t border-white/5 pt-4">
+<span class="text-xs text-on-surface-variant">2.1k İlan</span>
+<span class="text-primary font-bold text-sm">Satın Al →</span>
+</div>
+</div>
+</div>
+<!-- Category Card: Mobile Games -->
+<div class="group relative category-card bg-surface-container rounded-xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2">
+<div class="absolute inset-0 glow-effect bg-gradient-to-br from-secondary/20 via-transparent to-transparent pointer-events-none"></div>
+<div class="aspect-[16/9] relative overflow-hidden">
+<img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" data-alt="PUBG Mobile character in futuristic tactical gear standing in a ruined city with orange sunset lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9BfqNew1cBxqSY1MEbTFQM1zWTw1RD6v1CqFHmEaXGMwKp31Enyn7niaf2xJuVTUk1vCkjp_mEC3B56vdOVnpoyBYCqlq3BHw8F-h951duishT-OeQd7wsOW5O8CsI4DDVpfNkzjSTq8iIxHMV_SrosjtYxs49Oi-n-O5uZssUXdzvB1BnsaYghUVJ1iWOadk5orgO5DMAADnNInp_ZYS3b2Dd-ulFiqtbqYKT0qMSTvM2B5DVqUqFoBpNzLI7QSH_4s7x3XYTw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-bold text-on-surface">PUBG Mobile</h3>
+<p class="text-xs text-on-surface-variant">UC, Hesap, Rank</p>
+</div>
+<span class="material-symbols-outlined text-secondary">smartphone</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-container-high text-[10px] text-on-surface-variant px-2 py-1 rounded font-bold uppercase tracking-widest">Uygun UC</span>
+<span class="bg-surface-container-high text-[10px] text-on-surface-variant px-2 py-1 rounded font-bold uppercase tracking-widest">Efsanevi Set</span>
+</div>
+<div class="flex justify-between items-center border-t border-white/5 pt-4">
+<span class="text-xs text-on-surface-variant">32.8k İlan</span>
+<span class="text-secondary font-bold text-sm">Göz At →</span>
+</div>
+</div>
+</div>
+<!-- Category Card: Discord -->
+<div class="group relative category-card bg-surface-container rounded-xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2">
+<div class="absolute inset-0 glow-effect bg-gradient-to-br from-primary-container/20 via-transparent to-transparent pointer-events-none"></div>
+<div class="aspect-[16/9] relative overflow-hidden">
+<img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" data-alt="Clean and modern Discord theme background with floating 3D icons and soft purple ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOm6X6wOqZvOOOneRMO-A2A2gi5z8okwGf4G8maMuSBo6xCIGrzhP7sr5RBsuGnr9GWTpmfqH9DCLGPJH-ApXR9lL2EDk3NvYI3IY3xerThyAdx99wevB2Jm0Jlw-U1KKyHN-ervXY1Mzc5_kZop1JHjcblrxUTrL_Up2xCYKwCP23XBG2ddqeNecH0KaUVypdyuJNAbJXbrzKBuxo87MtO2HoC21mR5Of6ldK3hWtOr0Xf97kMfduKU4ly0OQ49mrQnE2xH6uSg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-bold text-on-surface">Discord</h3>
+<p class="text-xs text-on-surface-variant">Nitro, Boost, Token</p>
+</div>
+<span class="material-symbols-outlined text-primary-container">forum</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-container-high text-[10px] text-on-surface-variant px-2 py-1 rounded font-bold uppercase tracking-widest">Nitro Full</span>
+<span class="bg-surface-container-high text-[10px] text-on-surface-variant px-2 py-1 rounded font-bold uppercase tracking-widest">Boost 3 Ay</span>
+</div>
+<div class="flex justify-between items-center border-t border-white/5 pt-4">
+<span class="text-xs text-on-surface-variant">5.5k İlan</span>
+<span class="text-primary-container font-bold text-sm">İncele →</span>
+</div>
+</div>
+</div>
+<!-- Category Card: Other Games -->
+<div class="group relative category-card bg-surface-container rounded-xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 border border-dashed border-outline-variant/30">
+<div class="flex flex-col items-center justify-center h-full min-h-[320px] p-8 text-center">
+<div class="w-16 h-16 bg-surface-container-high rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant">grid_view</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface mb-2">Tüm Oyunları Gör</h3>
+<p class="text-sm text-on-surface-variant mb-6">500+ farklı oyun ve servis kategorisini listele</p>
+<button class="w-full py-3 bg-surface-container-highest text-on-surface font-bold rounded-lg hover:bg-primary-container transition-colors">Tümünü Listele</button>
+</div>
+</div>
+</div>
+<!-- Featured Merchant Section (Bento Style) -->
+<section class="mt-24">
+<div class="flex items-end justify-between mb-8">
+<div>
+<h2 class="text-3xl font-black text-on-surface tracking-tight">Öne Çıkan Satıcılar</h2>
+<p class="text-on-surface-variant">Güvenilir ve hızlı teslimat yapan elit mağazalarımız</p>
+</div>
+<a class="text-primary text-sm font-bold flex items-center gap-1 group" href="#">
+                    Tüm Mağazalar <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="md:col-span-2 bg-gradient-to-br from-primary-container/20 to-surface-container p-8 rounded-xl flex items-center gap-6 group cursor-pointer border border-primary/5 hover:border-primary/20 transition-all">
+<div class="w-24 h-24 rounded-full bg-surface-variant overflow-hidden p-1 border-2 border-primary ring-4 ring-primary/10">
+<img class="w-full h-full object-cover rounded-full" data-alt="Sleek modern esports logo with a cybernetic eagle in neon blue and white colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPrDvZdz1EbGrN-XT1v4_WE9MU5umysQ6fnOZzLbY2Zqpe1xt_aGyRe_XDETPXejT3oVYfjtOHgO9FOZ02oPBPLFPZu80VZALGmMVSNvP2R5phCrDoL51bfqk2IqZGrX0h4CbiZ5phpT__xby2sb7ktvQeDH28Jsg-7c8H6KhCIcuDNIhnFaE3x_7VL3-MV3Vcu1Hx2TFDxdTaQGkcWeTH6VT79Cdr2U3fy3qvdGFm2rSoNJP8hpgBeZj5AF72AW-tagq0KV1QAw"/>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h4 class="text-2xl font-bold text-on-surface">NeonStore</h4>
+<span class="material-symbols-outlined text-primary text-sm" data-weight="fill">verified</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-3">Valorant &amp; LoL Uzmanı | 5.0 Rating</p>
+<div class="flex gap-2">
+<span class="text-[10px] font-black bg-primary/20 text-primary px-2 py-0.5 rounded">ELİT</span>
+<span class="text-[10px] font-black bg-secondary/20 text-secondary px-2 py-0.5 rounded">HIZLI</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container p-6 rounded-xl hover:bg-surface-container-high transition-all cursor-pointer">
+<div class="flex items-center justify-between mb-4">
+<div class="w-12 h-12 rounded-lg bg-surface-variant">
+<img class="w-full h-full object-cover rounded-lg" data-alt="Minimalist geometric logo for a gaming shop with a sword icon in lime green" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxHD8hSSeq_1BUY9l93vqBXPVJICnT8ff8qZrPTwH3QlBfGhfst8p4ab3HcGXk8Ra5bOvi9W3tI3ktXglaRqmGaVH1PkxBxcLAUjmuDnZR2SgioS5FovIGTkAUcKxW77v7QoO7Vjmu8K91d-UkqGVeOtnoHr9x5ZwH-s5YTUeOXeLkgNYIX9moIfxZU6wpIOE85s_390h96vFaDM4EwoSiXusZts-1SO0NTjfEOQWmAUdRnj0bm6UK30aAhbKTnUEYuQbQf0C2iw"/>
+</div>
+<span class="text-secondary font-black text-xs">9.8/10</span>
+</div>
+<h4 class="font-bold mb-1">DragonKeys</h4>
+<p class="text-xs text-on-surface-variant">Steam &amp; E-pin Servisleri</p>
+</div>
+<div class="bg-surface-container p-6 rounded-xl hover:bg-surface-container-high transition-all cursor-pointer">
+<div class="flex items-center justify-between mb-4">
+<div class="w-12 h-12 rounded-lg bg-surface-variant">
+<img class="w-full h-full object-cover rounded-lg" data-alt="Professional shield-shaped gaming logo in dark purple and silver" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsVRTaaF4VA4BPkPS50WFlYYA1LGxmvtL_XAgLNukYb9gDPeYTskf923s2XQrO6zQSg4sQa9dpn-4vPkZlFNSiLeZZ8xHBYaOeovI2aTb4mpN5UGNR0D9gtKDZX2Ya6HUnIbaqr03zzLbeGKqvXFZdayh8JIbPFa7qogBHL-eO-piOGXAeEf6TahjgNvOyx_xtt-ubGEdPnKWhT0VsAIrg-csMWUOq0iLIqrZ0eFWJZr9zITWx_rQfcibchMtDdVR8MAchNVhAYQ"/>
+</div>
+<span class="text-secondary font-black text-xs">10.0/10</span>
+</div>
+<h4 class="font-bold mb-1">ShieldBoost</h4>
+<p class="text-xs text-on-surface-variant">Knight &amp; CS2 Pazarı</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 bg-slate-950 border-t border-slate-900">
+<div class="max-w-screen-2xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
+<div class="text-center md:text-left">
+<span class="text-lg font-black text-blue-500 mb-2 block">NeonNocturne</span>
+<p class="text-slate-500 text-xs max-w-sm">Geleceğin pazar yeri deneyimi. Güvenli, hızlı ve editorial bir dokunuşla oyun dünyasına yeni bir bakış.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8 font-plus-jakarta text-xs uppercase tracking-widest text-slate-600">
+<a class="hover:text-blue-300 transition-opacity opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="hover:text-blue-300 transition-opacity opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="hover:text-blue-300 transition-opacity opacity-80 hover:opacity-100" href="#">Fee Schedule</a>
+<a class="hover:text-blue-300 transition-opacity opacity-80 hover:opacity-100" href="#">Support</a>
+<a class="hover:text-blue-300 transition-opacity opacity-80 hover:opacity-100" href="#">API Docs</a>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-slate-900/50">
+<p class="text-slate-600 text-[10px] uppercase tracking-widest">© 2024 Neon Nocturne Marketplace. All Rights Reserved.</p>
+<div class="flex gap-4 mt-4 md:mt-0">
+<div class="flex items-center gap-2 px-3 py-1 bg-slate-900 rounded-full border border-slate-800">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+<span class="text-[10px] text-slate-400 font-bold uppercase tracking-tighter">Sistem Durumu: Online</span>
+</div>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
